@@ -2,7 +2,7 @@
 <html lang="ml">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>THE HUMAN VOICE — നിശ്ശബ്ദമാക്കപ്പെടുന്നവരുടെ ശബ്ദമാകാം</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,8 +23,10 @@
       --shadow-md: 0 8px 24px rgba(19, 23, 28, 0.12);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: var(--bg-paper);
       color: var(--text-ink);
       font-family: 'Noto Sans Malayalam', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -48,59 +50,64 @@
     .topbar-inner {
       max-width: 1280px;
       margin: 0 auto;
-      padding: 0 20px;
-      height: 68px;
+      padding: 0 16px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 10px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
-      flex-shrink: 0;
+      min-width: 0;
     }
     .brand-icon {
-      width: 38px;
-      height: 38px;
+      width: 34px;
+      height: 34px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-right: 1px solid rgba(255,255,255,0.2);
-      padding-right: 10px;
+      padding-right: 8px;
+      flex-shrink: 0;
     }
     .brand-title {
       font-family: 'Inter', sans-serif;
       font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 0.5px;
+      font-size: 16px;
+      letter-spacing: 0.4px;
       line-height: 1.1;
       color: #FFFFFF;
+      white-space: nowrap;
     }
     .brand-sub {
-      font-size: 10px;
+      font-size: 9px;
       color: #B4BCC4;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
     .nav-btn {
       color: #D0D5DC;
       font-size: 13.5px;
       font-weight: 600;
-      padding: 8px 13px;
+      padding: 8px 12px;
       border-radius: 8px;
       display: flex;
       align-items: center;
       gap: 6px;
       transition: 0.2s;
     }
-    .nav-btn:hover, .nav-btn.active { background: rgba(255,255,255,0.12); color: #FFFFFF; }
+    .nav-btn:hover, .nav-btn.active { background: rgba(255,255,255,0.14); color: #FFFFFF; }
 
-    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .search-box {
       background: var(--nav-input);
       border: 1px solid rgba(255,255,255,0.12);
@@ -109,24 +116,24 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      width: 210px;
+      width: 200px;
     }
     .search-box input {
       background: transparent;
       border: none;
       outline: none;
       color: #FFFFFF;
-      font-size: 12.5px;
+      font-size: 13px;
       width: 100%;
     }
     .search-box input::placeholder { color: #8F98A3; }
 
     .btn-login {
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.28);
       color: #FFFFFF;
       font-size: 12.5px;
       font-weight: 600;
-      padding: 7px 15px;
+      padding: 7px 12px;
       border-radius: 7px;
       transition: 0.2s;
     }
@@ -137,29 +144,74 @@
       color: #FFFFFF;
       font-size: 12.5px;
       font-weight: 700;
-      padding: 8px 16px;
+      padding: 8px 13px;
       border-radius: 7px;
       transition: 0.2s;
     }
     .btn-signup:hover { background: var(--accent-crimson-hover); }
 
-    /* Mobile Nav */
-    .mobile-nav {
+    /* ================= MOBILE BOTTOM APP BAR ================= */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border-warm);
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+      z-index: 150;
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      justify-content: space-around;
+      align-items: center;
+    }
+    .bnav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 10px;
+      min-width: 58px;
+    }
+    .bnav-item .ico { font-size: 18px; line-height: 1; }
+    .bnav-item.active { color: var(--accent-crimson); background: #FDECEB; }
+
+    /* Mobile Quick Search Strip */
+    .mobile-search-bar {
       display: none;
       background: #1C2127;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 8px 16px 12px;
+    }
+    .mobile-search-inner {
+      background: #282F38;
+      border-radius: 10px;
       padding: 8px 12px;
-      justify-content: space-around;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mobile-search-inner input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #FFFFFF;
+      font-size: 14px;
+      width: 100%;
     }
 
     /* ================= HERO BANNER ================= */
     .hero {
       position: relative;
       background:
-        linear-gradient(90deg, rgba(16, 20, 25, 0.95) 0%, rgba(19, 23, 28, 0.85) 45%, rgba(19, 23, 28, 0.45) 100%),
+        linear-gradient(95deg, rgba(16, 20, 25, 0.95) 0%, rgba(19, 23, 28, 0.86) 50%, rgba(19, 23, 28, 0.55) 100%),
         url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       color: #FFFFFF;
-      padding: 52px 20px 44px;
+      padding: 44px 16px 38px;
     }
     .hero-inner {
       max-width: 1280px;
@@ -168,25 +220,25 @@
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 20px;
     }
     .hero-content { max-width: 620px; }
     .hero-title {
-      font-size: clamp(30px, 4.5vw, 48px);
+      font-size: clamp(27px, 5vw, 48px);
       font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.5px;
+      line-height: 1.22;
+      letter-spacing: -0.4px;
     }
     .hero-title span { color: var(--accent-crimson); display: block; }
-    .hero-desc { margin-top: 14px; font-size: 15.5px; color: #E2E6EC; line-height: 1.65; }
+    .hero-desc { margin-top: 12px; font-size: 14.5px; color: #E2E6EC; line-height: 1.65; }
     .hero-cta {
-      margin-top: 24px;
+      margin-top: 22px;
       background: #FFFFFF;
       color: var(--text-ink);
       font-size: 14px;
       font-weight: 800;
-      padding: 12px 22px;
-      border-radius: 9px;
+      padding: 13px 22px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       gap: 10px;
@@ -194,29 +246,29 @@
       transition: 0.2s;
     }
     .hero-cta:hover { background: #F1EFEA; transform: translateY(-1px); }
-    .hero-scroll { margin-top: 26px; font-size: 12px; color: #B4BCC4; }
+    .hero-scroll { margin-top: 20px; font-size: 12px; color: #B4BCC4; }
 
     .dec10-badge {
       background: rgba(255, 255, 255, 0.96);
       color: var(--text-ink);
-      padding: 12px 20px;
+      padding: 10px 18px;
       border-radius: 12px;
       box-shadow: var(--shadow-md);
       text-align: center;
-      transform: rotate(-3deg);
+      transform: rotate(-2deg);
       border: 1px solid var(--border-warm);
     }
     .dec10-badge .label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
-    .dec10-badge .date { font-size: 18px; font-weight: 800; color: var(--accent-crimson); margin-top: 2px; }
+    .dec10-badge .date { font-size: 17px; font-weight: 800; color: var(--accent-crimson); margin-top: 2px; }
 
     /* ================= MAIN GRID ================= */
-    .container { max-width: 1280px; margin: 0 auto; padding: 32px 20px; width: 100%; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 26px 16px; width: 100%; }
     .home-grid { display: grid; grid-template-columns: 1fr 330px; gap: 28px; align-items: start; }
 
-    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
-    .section-title { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; color: var(--text-ink); }
-    .section-bar { width: 4px; height: 22px; background: var(--accent-crimson); border-radius: 4px; }
-    .link-red { color: var(--accent-crimson); font-size: 13px; font-weight: 700; }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; gap: 10px; }
+    .section-title { display: flex; align-items: center; gap: 9px; font-size: 18px; font-weight: 800; color: var(--text-ink); }
+    .section-bar { width: 4px; height: 20px; background: var(--accent-crimson); border-radius: 4px; flex-shrink: 0; }
+    .link-red { color: var(--accent-crimson); font-size: 13px; font-weight: 700; white-space: nowrap; }
     .link-red:hover { text-decoration: underline; }
 
     .stories-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -232,7 +284,7 @@
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .story-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .story-thumb { position: relative; height: 155px; background: #1C2127; }
+    .story-thumb { position: relative; height: 165px; background: #1C2127; }
     .story-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .story-badge {
       position: absolute;
@@ -246,10 +298,10 @@
       border-radius: 6px;
     }
     .story-body { padding: 15px; flex: 1; display: flex; flex-direction: column; }
-    .story-title { font-size: 15px; font-weight: 800; color: var(--text-ink); line-height: 1.4; }
-    .story-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-muted); margin-top: 7px; }
+    .story-title { font-size: 15.5px; font-weight: 800; color: var(--text-ink); line-height: 1.4; }
+    .story-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-muted); margin-top: 7px; flex-wrap: wrap; }
     .story-excerpt {
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-muted);
       margin-top: 9px;
       line-height: 1.5;
@@ -274,14 +326,14 @@
       background: var(--bg-card);
       border: 1.5px dashed #CFC9BE;
       border-radius: var(--radius-lg);
-      padding: 42px 24px;
+      padding: 36px 20px;
       text-align: center;
     }
-    .empty-launch-card h3 { font-size: 18px; font-weight: 800; margin-top: 10px; }
+    .empty-launch-card h3 { font-size: 17px; font-weight: 800; margin-top: 10px; }
     .empty-launch-card p { font-size: 13.5px; color: var(--text-muted); max-width: 480px; margin: 8px auto 18px; }
 
     /* ================= RIGHT SIDEBAR ================= */
-    .sidebar { display: flex; flex-direction: column; gap: 20px; }
+    .sidebar { display: flex; flex-direction: column; gap: 18px; }
     .join-card {
       background: var(--nav-dark);
       color: #FFFFFF;
@@ -290,27 +342,27 @@
       box-shadow: var(--shadow-md);
     }
     .join-card h3 { font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .join-card p { font-size: 12.5px; color: #C7CFD8; margin-top: 8px; line-height: 1.55; }
+    .join-card p { font-size: 13px; color: #C7CFD8; margin-top: 8px; line-height: 1.55; }
     .join-btn {
       margin-top: 16px;
       width: 100%;
       background: #FFFFFF;
       color: var(--text-ink);
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 800;
-      padding: 11px;
-      border-radius: 8px;
+      padding: 12px;
+      border-radius: 9px;
       transition: 0.2s;
     }
     .join-btn:hover { background: #F0EDE6; }
-    .join-sub { text-align: center; font-size: 11.5px; color: #9AA3AE; margin-top: 12px; }
+    .join-sub { text-align: center; font-size: 12px; color: #9AA3AE; margin-top: 12px; }
     .join-sub span { color: var(--accent-crimson); font-weight: 700; cursor: pointer; }
 
     .stats-card {
       background: var(--bg-card);
       border: 1px solid var(--border-warm);
       border-radius: var(--radius-lg);
-      padding: 16px 10px;
+      padding: 16px 8px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       text-align: center;
@@ -339,19 +391,19 @@
     .author-mini:hover { background: var(--bg-paper); }
     .author-mini-left { display: flex; align-items: center; gap: 10px; }
 
-    .category-section { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border-warm); }
-    .category-pills { display: flex; flex-wrap: wrap; gap: 12px; }
+    .category-section { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border-warm); }
+    .category-pills { display: flex; flex-wrap: wrap; gap: 10px; }
     .cat-pill {
       background: var(--bg-card);
       border: 1px solid var(--border-warm);
-      border-radius: 12px;
-      padding: 11px 18px;
-      font-size: 13.5px;
+      border-radius: 11px;
+      padding: 10px 15px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-ink);
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       box-shadow: var(--shadow-sm);
       transition: 0.2s;
     }
@@ -376,17 +428,22 @@
       background: var(--bg-card);
       border: 1px solid var(--border-warm);
       border-radius: var(--radius-lg);
-      padding: 28px;
+      padding: 22px;
       box-shadow: var(--shadow-sm);
     }
-    .form-group { margin-bottom: 16px; }
-    .form-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--text-ink); }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .form-group { margin-bottom: 15px; }
+    .form-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text-ink); }
     .form-control {
       width: 100%;
       border: 1px solid var(--border-warm);
-      border-radius: 9px;
-      padding: 10px 14px;
-      font-size: 14px;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 16px; /* Prevents mobile auto-zoom */
       background: #FFFFFF;
       outline: none;
     }
@@ -395,10 +452,10 @@
     .btn-primary {
       background: var(--accent-crimson);
       color: #FFFFFF;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
-      padding: 10px 20px;
-      border-radius: 9px;
+      padding: 12px 20px;
+      border-radius: 10px;
       transition: 0.2s;
     }
     .btn-primary:hover { background: var(--accent-crimson-hover); }
@@ -408,21 +465,22 @@
       background: var(--bg-paper);
       border: 1px solid var(--border-warm);
       color: var(--text-ink);
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 9px;
+      padding: 12px 18px;
+      border-radius: 10px;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(16, 20, 25, 0.72);
+      background: rgba(16, 20, 25, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 200;
+      z-index: 250;
+      overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
@@ -430,19 +488,22 @@
       border-radius: 16px;
       max-width: 430px;
       width: 100%;
-      padding: 26px;
+      padding: 24px;
       position: relative;
       box-shadow: var(--shadow-md);
+      max-height: 90vh;
+      overflow-y: auto;
     }
-    .modal-close { position: absolute; top: 14px; right: 16px; font-size: 22px; color: var(--text-muted); }
+    .modal-close { position: absolute; top: 12px; right: 16px; font-size: 26px; color: var(--text-muted); padding: 4px; }
     .auth-tabs { display: flex; gap: 18px; border-bottom: 1px solid var(--border-warm); padding-bottom: 10px; margin-bottom: 18px; }
-    .auth-tab { font-size: 14px; font-weight: 800; color: var(--text-muted); padding-bottom: 6px; }
+    .auth-tab { font-size: 15px; font-weight: 800; color: var(--text-muted); padding-bottom: 6px; }
     .auth-tab.active { color: var(--text-ink); border-bottom: 2.5px solid var(--accent-crimson); }
 
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
+      bottom: 82px;
+      left: 50%;
+      transform: translateX(-50%);
       background: var(--nav-dark);
       color: #FFFFFF;
       padding: 12px 18px;
@@ -452,20 +513,43 @@
       box-shadow: var(--shadow-md);
       display: none;
       z-index: 300;
+      width: max-content;
+      max-width: 90vw;
+      text-align: center;
     }
 
-    footer { background: var(--nav-dark); color: #9AA3AE; font-size: 12.5px; margin-top: auto; padding: 24px 20px; }
+    footer { background: var(--nav-dark); color: #9AA3AE; font-size: 12.5px; margin-top: auto; padding: 24px 16px; }
     .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
 
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
     @media (max-width: 1024px) {
       .home-grid { grid-template-columns: 1fr; }
       .stories-grid-3 { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 760px) {
+
+    @media (max-width: 768px) {
+      body { padding-bottom: 68px; } /* Space for mobile bottom nav */
       .nav-links { display: none; }
-      .mobile-nav { display: flex; }
       .search-box { display: none; }
+      .mobile-search-bar { display: block; }
+      .bottom-nav { display: flex; }
       .stories-grid-3 { grid-template-columns: 1fr; }
+      .form-grid-2 { grid-template-columns: 1fr; gap: 0; }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 15px; }
+      .hero { padding: 34px 16px 30px; }
+      .hero-cta { width: 100%; justify-content: center; }
+      .dec10-badge { transform: none; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; }
+      .dec10-badge .date { margin-top: 0; font-size: 15px; }
+      .card-panel { padding: 18px 15px; }
+      .category-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .cat-pill { flex-shrink: 0; }
+      footer { padding-bottom: 84px; }
     }
   </style>
 </head>
@@ -476,7 +560,7 @@
     <div class="topbar-inner">
       <div class="brand" onclick="navigate('home')">
         <div class="brand-icon">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF">
             <path d="M21 5.5c-1.1.5-2.3.8-3.5 1 1.3-.8 2.2-2 2.7-3.4-1.2.7-2.5 1.2-3.9 1.5-1.1-1.2-2.7-1.9-4.5-1.9-3.4 0-6.1 2.7-6.1 6.1 0 .5.1.9.2 1.4-5.1-.3-9.6-2.7-12.6-6.4-.5.9-.8 2-.8 3.1 0 2.1 1.1 4 2.7 5.1-1 0-1.9-.3-2.8-.8v.1c0 3 2.1 5.4 4.9 6-.5.1-1.1.2-1.6.2-.4 0-.8 0-1.2-.1.8 2.4 3 4.2 5.7 4.2-2.1 1.6-4.7 2.6-7.6 2.6-.5 0-1 0-1.5-.1 2.7 1.7 5.9 2.7 9.4 2.7 11.2 0 17.4-9.3 17.4-17.4v-.8c1.2-.9 2.2-1.9 3-3.1z"/>
           </svg>
         </div>
@@ -486,6 +570,7 @@
         </div>
       </div>
 
+      <!-- Desktop Navigation -->
       <nav class="nav-links">
         <button class="nav-btn active" id="nav-home" onclick="navigate('home')">🏠 ഹോം</button>
         <button class="nav-btn" id="nav-write" onclick="navigate('write')">✍️ എഴുതുക</button>
@@ -499,18 +584,42 @@
           <span>🔍</span>
           <input type="text" id="globalSearch" onkeyup="handleSearch(event)" placeholder="ലേഖനങ്ങൾ തിരയുക..." />
         </div>
-        <div id="headerAuthArea" style="display:flex; gap:8px; align-items:center;"></div>
+        <div id="headerAuthArea" style="display:flex; gap:6px; align-items:center;"></div>
       </div>
     </div>
 
-    <div class="mobile-nav">
-      <button class="nav-btn" onclick="navigate('home')">ഹോം</button>
-      <button class="nav-btn" onclick="navigate('write')">എഴുതുക</button>
-      <button class="nav-btn" onclick="navigate('explore')">വായിക്കുക</button>
-      <button class="nav-btn" onclick="navigate('authors')">എഴുത്തുകാർ</button>
-      <button class="nav-btn" onclick="navigate('about')">ഞങ്ങളെക്കുറിച്ച്</button>
+    <!-- Mobile Search Strip -->
+    <div class="mobile-search-bar">
+      <div class="mobile-search-inner">
+        <span>🔍</span>
+        <input type="text" onkeyup="handleSearch(event)" placeholder="ലേഖനങ്ങളോ എഴുത്തുകാരെയോ തിരയുക..." />
+      </div>
     </div>
   </header>
+
+  <!-- MOBILE BOTTOM APP NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="bnav-item active" id="bnav-home" onclick="navigate('home')">
+      <span class="ico">🏠</span>
+      <span>ഹോം</span>
+    </button>
+    <button class="bnav-item" id="bnav-explore" onclick="navigate('explore')">
+      <span class="ico">📖</span>
+      <span>വായിക്കുക</span>
+    </button>
+    <button class="bnav-item" id="bnav-write" onclick="navigate('write')">
+      <span class="ico">✍️</span>
+      <span>എഴുതുക</span>
+    </button>
+    <button class="bnav-item" id="bnav-authors" onclick="navigate('authors')">
+      <span class="ico">👥</span>
+      <span>എഴുത്തുകാർ</span>
+    </button>
+    <button class="bnav-item" id="bnav-about" onclick="navigate('about')">
+      <span class="ico">ℹ️</span>
+      <span>വിവരങ്ങൾ</span>
+    </button>
+  </nav>
 
   <!-- MAIN APP CONTENT -->
   <main id="appRoot">
@@ -554,7 +663,7 @@
       </form>
 
       <form id="signupForm" onsubmit="submitSignup(event)" style="display:none;">
-        <div style="background:#F7F5F0; border:1px solid #E3DFD7; padding:9px 12px; border-radius:8px; font-size:11.5px; color:#5C636A; margin-bottom:14px;">
+        <div style="background:#F7F5F0; border:1px solid #E3DFD7; padding:9px 12px; border-radius:8px; font-size:12px; color:#5C636A; margin-bottom:14px;">
           ആദ്യമായി രജിസ്റ്റർ ചെയ്യുന്ന വ്യക്തിക്ക് സ്വയമേവ <strong>അഡ്മിൻ (Admin)</strong> പദവി ലഭിക്കും.
         </div>
         <div class="form-group">
@@ -608,7 +717,6 @@
       increment
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // YOUR FIREBASE CONFIGURATION
     const firebaseConfig = {
       apiKey: "AIzaSyCA5EZ8e2TeJAsv0YaVN0gRjnv6jTbvbhE",
       authDomain: "the-human-voice.firebaseapp.com",
@@ -634,7 +742,6 @@
       { id: 'personal-stories', name: 'വ്യക്തിഗത അനുഭവങ്ങൾ', icon: '✍️' }
     ];
 
-    // Live State synced with Cloud Firestore
     let usersList = [];
     let articlesList = [];
     let categoriesList = [...INITIAL_CATEGORIES];
@@ -654,7 +761,6 @@
       setTimeout(() => el.style.display = 'none', 3200);
     };
 
-    // Compress image so it fits cleanly in Firestore free tier (< 350KB)
     function compressImage(file, maxWidth = 800, quality = 0.72) {
       return new Promise((resolve) => {
         if (!file) return resolve('');
@@ -686,7 +792,6 @@
       return `<div class="avatar-circle" style="width:${size}px;height:${size}px;font-size:${Math.round(size*0.42)}px;">${ch}</div>`;
     }
 
-    // Real-time Listeners
     onSnapshot(collection(db, "users"), (snap) => {
       usersList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       if (auth.currentUser) {
@@ -723,7 +828,6 @@
       render();
     });
 
-    // Auth Modal Controls
     window.openAuthModal = function(tab = 'login') {
       document.getElementById('authModal').classList.add('open');
       switchAuthTab(tab);
@@ -815,9 +919,9 @@
         `;
       } else {
         box.innerHTML = `
-          <button onclick="navigate('dashboard')" style="display:flex;align-items:center;gap:8px;background:#222830;color:#fff;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600;">
+          <button onclick="navigate('dashboard')" style="display:flex;align-items:center;gap:6px;background:#222830;color:#fff;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:600;max-width:130px;">
             ${avatarTag(currentUserProfile, 24)}
-            <span>${currentUserProfile.name}</span>
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${currentUserProfile.name}</span>
           </button>
           ${currentUserProfile.role === 'admin' ? `<button class="btn-signup" onclick="navigate('admin')">അഡ്മിൻ</button>` : ''}
         `;
@@ -829,6 +933,10 @@
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       const active = document.getElementById('nav-' + target);
       if (active) active.classList.add('active');
+
+      document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+      const bActive = document.getElementById('bnav-' + target);
+      if (bActive) bActive.classList.add('active');
 
       if (target === 'article') {
         viewArticleId = id;
@@ -901,7 +1009,6 @@
                 <span>✍️ + നിങ്ങളുടെ കഥ എഴുതുക</span>
                 <span>→</span>
               </button>
-              <div class="hero-scroll">താഴേക്ക് സ്ക്രോൾ ചെയ്യുക ↓</div>
             </div>
 
             <div class="dec10-badge">
@@ -1061,10 +1168,10 @@
         <div class="container">
           <div class="section-header" style="flex-wrap:wrap; gap:12px;">
             <div class="section-title"><span class="section-bar"></span><span>ലേഖനങ്ങൾ വായിക്കുക</span></div>
-            <input class="form-control" style="max-width:280px;" value="${searchTerm}" onkeyup="setSearchTerm(this.value)" placeholder="ലേഖനമോ എഴുത്തുകാരനെയോ തിരയുക..." />
+            <input class="form-control" style="max-width:300px;" value="${searchTerm}" onkeyup="setSearchTerm(this.value)" placeholder="ലേഖനമോ എഴുത്തുകാരനെയോ തിരയുക..." />
           </div>
 
-          <div class="category-pills" style="margin-bottom:24px;">
+          <div class="category-pills" style="margin-bottom:22px;">
             <button class="cat-pill ${filterCat === 'all' ? 'active' : ''}" onclick="setFilterCat('all')">എല്ലാം</button>
             ${categoriesList.map(c => `
               <button class="cat-pill ${filterCat === c.id ? 'active' : ''}" onclick="setFilterCat('${c.id}')">${c.icon} ${c.name}</button>
@@ -1092,7 +1199,7 @@
               <div style="font-size:36px;">✍️</div>
               <h2 style="margin-top:10px;">ലേഖനം എഴുതാൻ ലോഗിൻ ചെയ്യുക</h2>
               <p style="font-size:13.5px; color:var(--text-muted); margin:8px 0 20px;">നിങ്ങളുടെ ചിന്തകളും അനുഭവങ്ങളും പ്രസിദ്ധീകരിക്കാൻ ദയവായി ലോഗിൻ ചെയ്യുകയോ സൈൻ അപ്പ് ചെയ്യുകയോ ചെയ്യുക.</p>
-              <div style="display:flex; justify-content:center; gap:10px;">
+              <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
                 <button class="btn-secondary" onclick="openAuthModal('login')">ലോഗിൻ</button>
                 <button class="btn-primary" onclick="openAuthModal('signup')">സൈൻ അപ്പ്</button>
               </div>
@@ -1119,7 +1226,7 @@
               <label class="form-label">ഉപതലക്കെട്ട് (Subtitle)</label>
               <input class="form-control" id="artSub" value="${ex ? ex.subtitle : ''}" placeholder="ലേഖനത്തിന്റെ ചെറുവിവരണം..." />
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+            <div class="form-grid-2">
               <div class="form-group">
                 <label class="form-label">വിഭാഗം (Category) *</label>
                 <select class="form-control" id="artCat">
@@ -1133,9 +1240,9 @@
             </div>
             <div class="form-group">
               <label class="form-label">ലേഖനത്തിന്റെ ഉള്ളടക്കം (Main Content) *</label>
-              <textarea class="form-control" id="artBody" rows="11" placeholder="നിങ്ങളുടെ അനുഭവങ്ങളും ചിന്തകളും ഇവിടെ എഴുതുക...">${ex ? ex.content : ''}</textarea>
+              <textarea class="form-control" id="artBody" rows="10" placeholder="നിങ്ങളുടെ അനുഭവങ്ങളും ചിന്തകളും ഇവിടെ എഴുതുക...">${ex ? ex.content : ''}</textarea>
             </div>
-            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px; flex-wrap:wrap;">
               <button class="btn-secondary" id="btnDraft" onclick="savePost('draft')">ഡ്രാഫ്റ്റായി സൂക്ഷിക്കുക</button>
               <button class="btn-primary" id="btnPub" onclick="savePost('published')">പ്രസിദ്ധീകരിക്കുക (Publish)</button>
             </div>
@@ -1209,10 +1316,10 @@
           <button class="link-red" style="margin-bottom:14px; display:inline-block;" onclick="navigate('explore')">← തിരികെ വായിക്കുക</button>
           <div class="card-panel">
             <span style="background:#FDECEB; color:var(--accent-crimson); font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px;">${cat.name}</span>
-            <h1 style="font-size:26px; font-weight:800; margin-top:12px; line-height:1.3;">${art.title}</h1>
-            ${art.subtitle ? `<p style="color:var(--text-muted); margin-top:8px;">${art.subtitle}</p>` : ''}
+            <h1 style="font-size:clamp(22px, 4vw, 28px); font-weight:800; margin-top:12px; line-height:1.3;">${art.title}</h1>
+            ${art.subtitle ? `<p style="color:var(--text-muted); margin-top:8px; font-size:14.5px;">${art.subtitle}</p>` : ''}
 
-            <div onclick="if('${author.id}') navigate('author', '${author.id}')" style="display:flex; align-items:center; justify-content:space-between; padding:14px 0; margin:18px 0; border-top:1px solid var(--border-warm); border-bottom:1px solid var(--border-warm); cursor:pointer;">
+            <div onclick="if('${author.id}') navigate('author', '${author.id}')" style="display:flex; align-items:center; justify-content:space-between; padding:14px 0; margin:18px 0; border-top:1px solid var(--border-warm); border-bottom:1px solid var(--border-warm); cursor:pointer; gap:10px;">
               <div style="display:flex; align-items:center; gap:10px;">
                 ${avatarTag(author, 42)}
                 <div>
@@ -1225,26 +1332,26 @@
 
             ${art.coverImage ? `<img src="${art.coverImage}" style="width:100%; max-height:380px; object-fit:cover; border-radius:12px; margin-bottom:20px;" />` : ''}
 
-            <div style="font-size:15.5px; line-height:1.85; white-space:pre-line;">${art.content}</div>
+            <div style="font-size:15.5px; line-height:1.85; white-space:pre-line; word-break:break-word;">${art.content}</div>
 
             <div style="margin-top:28px; padding-top:18px; border-top:1px solid var(--border-warm); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-              <div style="display:flex; gap:10px;">
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
                 <button onclick="likePost('${art.id}')" class="${liked ? 'btn-primary' : 'btn-secondary'}">❤️ ഇഷ്ടപ്പെട്ടു (${(art.likes || []).length})</button>
                 <button onclick="sharePost()" class="btn-secondary">🔗 ഷെയർ</button>
               </div>
-              <button onclick="reportPost('${art.id}')" style="font-size:12px; color:var(--text-muted); text-decoration:underline;">🚩 റിപ്പോർട്ട് ചെയ്യുക</button>
+              <button onclick="reportPost('${art.id}')" style="font-size:12.5px; color:var(--text-muted); text-decoration:underline;">🚩 റിപ്പോർട്ട് ചെയ്യുക</button>
             </div>
 
             <div style="margin-top:26px; padding-top:20px; border-top:1px solid var(--border-warm);">
               <h3 style="font-size:16px; font-weight:800; margin-bottom:12px;">അഭിപ്രായങ്ങൾ (${(art.comments || []).length})</h3>
               <form onsubmit="postComment(event, '${art.id}')" style="display:flex; gap:8px; margin-bottom:16px;">
                 <input class="form-control" id="cText" required placeholder="നിങ്ങളുടെ അഭിപ്രായം എഴുതുക..." />
-                <button class="btn-primary" type="submit">പോസ്റ്റ്</button>
+                <button class="btn-primary" type="submit" style="flex-shrink:0;">പോസ്റ്റ്</button>
               </form>
               ${(art.comments || []).map(c => `
                 <div style="background:var(--bg-paper); padding:12px; border-radius:10px; margin-bottom:8px;">
                   <div style="font-size:12px; font-weight:700;">${c.user} <span style="font-weight:400; color:var(--text-muted);">• ${c.date}</span></div>
-                  <div style="font-size:13px; margin-top:4px;">${c.text}</div>
+                  <div style="font-size:13.5px; margin-top:4px;">${c.text}</div>
                 </div>
               `).join('')}
             </div>
@@ -1333,10 +1440,10 @@
 
       return `
         <div class="container">
-          <div class="card-panel" style="display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:26px;">
-            ${avatarTag(author, 76)}
+          <div class="card-panel" style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:24px;">
+            ${avatarTag(author, 72)}
             <div>
-              <h1 style="font-size:22px; font-weight:800;">${author.name}</h1>
+              <h1 style="font-size:21px; font-weight:800;">${author.name}</h1>
               <p style="font-size:13.5px; color:var(--text-muted); margin:4px 0 10px;">${author.bio}</p>
               <div style="display:flex; gap:12px; font-size:12.5px; font-weight:700;">
                 <span>📝 ${arts.length} ലേഖനങ്ങൾ</span>
@@ -1358,11 +1465,11 @@
             <div style="display:flex; align-items:center; gap:14px;">
               ${avatarTag(currentUserProfile, 54)}
               <div>
-                <h2 style="font-size:19px; font-weight:800;">${currentUserProfile.name}</h2>
+                <h2 style="font-size:18px; font-weight:800;">${currentUserProfile.name}</h2>
                 <div style="font-size:12.5px; color:var(--text-muted);">${currentUserProfile.email} • ${currentUserProfile.role === 'admin' ? 'അഡ്മിൻ' : 'എഴുത്തുകാരൻ'}</div>
               </div>
             </div>
-            <div style="display:flex; gap:10px;">
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <button class="btn-primary" onclick="navigate('write')">+ പുതിയ ലേഖനം</button>
               <button class="btn-secondary" onclick="logout()">ലോഗൗട്ട്</button>
             </div>
@@ -1408,7 +1515,7 @@
           <div class="card-panel" style="margin-bottom:20px;">
             <h3 style="margin-bottom:10px; color:var(--accent-crimson);">🚩 റിപ്പോർട്ട് ചെയ്ത ലേഖനങ്ങൾ (${reported.length})</h3>
             ${reported.length === 0 ? `<p style="font-size:13px; color:var(--text-muted);">റിപ്പോർട്ടുകളൊന്നുമില്ല.</p>` : reported.map(a => `
-              <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border-warm);">
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border-warm); gap:10px;">
                 <div><strong>${a.title}</strong><div style="font-size:12px; color:var(--accent-crimson);">${a.reports.map(r=>r.reason).join(', ')}</div></div>
                 <button class="btn-primary" onclick="removeArt('${a.id}')">നീക്കം ചെയ്യുക</button>
               </div>
@@ -1418,7 +1525,7 @@
           <div class="card-panel">
             <h3 style="margin-bottom:10px;">എല്ലാ ലേഖനങ്ങളും</h3>
             ${articlesList.map(a => `
-              <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-warm); font-size:13.5px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-warm); font-size:13.5px; gap:10px;">
                 <span>${a.title}</span>
                 <button class="link-red" onclick="removeArt('${a.id}')">നീക്കം ചെയ്യുക</button>
               </div>
