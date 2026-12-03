@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE HUMAN VOICE — നിശ്ശബ്ദമാക്കപ്പെടുന്നവരുടെ ശബ്ദമാകാം</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F7F5F0;
+      --bg-card: #FFFFFF;
+      --nav-dark: #13171C;
+      --nav-input: #222830;
+      --accent-crimson: #C8372D;
+      --accent-crimson-hover: #A62820;
+      --text-ink: #161A1E;
+      --text-muted: #5C636A;
+      --border-warm: #E3DFD7;
+      --radius-lg: 14px;
+      --shadow-sm: 0 2px 10px rgba(19, 23, 28, 0.06);
+      --shadow-md: 0 8px 24px rgba(19, 23, 28, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Noto Sans Malayalam', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+
+    /* ================= TOP HEADER ================= */
+    .topbar {
+      background: var(--nav-dark);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid rgba(255,255,255,0.2);
+      padding-right: 10px;
+    }
+    .brand-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+      color: #FFFFFF;
+    }
+    .brand-sub {
+      font-size: 10px;
+      color: #B4BCC4;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-btn {
+      color: #D0D5DC;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active { background: rgba(255,255,255,0.12); color: #FFFFFF; }
+
+    .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .search-box {
+      background: var(--nav-input);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      padding: 7px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 210px;
+    }
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      width: 100%;
+    }
+    .search-box input::placeholder { color: #8F98A3; }
+
+    .btn-login {
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 7px;
+      transition: 0.2s;
+    }
+    .btn-login:hover { background: rgba(255,255,255,0.1); }
+
+    .btn-signup {
+      background: var(--accent-crimson);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 7px;
+      transition: 0.2s;
+    }
+    .btn-signup:hover { background: var(--accent-crimson-hover); }
+
+    /* Mobile Nav */
+    .mobile-nav {
+      display: none;
+      background: #1C2127;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 8px 12px;
+      justify-content: space-around;
+    }
+
+    /* ================= HERO BANNER ================= */
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(16, 20, 25, 0.95) 0%, rgba(19, 23, 28, 0.85) 45%, rgba(19, 23, 28, 0.45) 100%),
+        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #FFFFFF;
+      padding: 52px 20px 44px;
+    }
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .hero-content { max-width: 620px; }
+    .hero-title {
+      font-size: clamp(30px, 4.5vw, 48px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+    .hero-title span { color: var(--accent-crimson); display: block; }
+    .hero-desc { margin-top: 14px; font-size: 15.5px; color: #E2E6EC; line-height: 1.65; }
+    .hero-cta {
+      margin-top: 24px;
+      background: #FFFFFF;
+      color: var(--text-ink);
+      font-size: 14px;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-md);
+      transition: 0.2s;
+    }
+    .hero-cta:hover { background: #F1EFEA; transform: translateY(-1px); }
+    .hero-scroll { margin-top: 26px; font-size: 12px; color: #B4BCC4; }
+
+    .dec10-badge {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--text-ink);
+      padding: 12px 20px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      transform: rotate(-3deg);
+      border: 1px solid var(--border-warm);
+    }
+    .dec10-badge .label { font-size: 11px; font-weight: 700; color: var(--text-muted); }
+    .dec10-badge .date { font-size: 18px; font-weight: 800; color: var(--accent-crimson); margin-top: 2px; }
+
+    /* ================= MAIN GRID ================= */
+    .container { max-width: 1280px; margin: 0 auto; padding: 32px 20px; width: 100%; }
+    .home-grid { display: grid; grid-template-columns: 1fr 330px; gap: 28px; align-items: start; }
+
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .section-title { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; color: var(--text-ink); }
+    .section-bar { width: 4px; height: 22px; background: var(--accent-crimson); border-radius: 4px; }
+    .link-red { color: var(--accent-crimson); font-size: 13px; font-weight: 700; }
+    .link-red:hover { text-decoration: underline; }
+
+    .stories-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .story-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .story-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .story-thumb { position: relative; height: 155px; background: #1C2127; }
+    .story-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .story-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(19, 23, 28, 0.85);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .story-body { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+    .story-title { font-size: 15px; font-weight: 800; color: var(--text-ink); line-height: 1.4; }
+    .story-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-muted); margin-top: 7px; }
+    .story-excerpt {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 9px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+    .story-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-warm);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .empty-launch-card {
+      background: var(--bg-card);
+      border: 1.5px dashed #CFC9BE;
+      border-radius: var(--radius-lg);
+      padding: 42px 24px;
+      text-align: center;
+    }
+    .empty-launch-card h3 { font-size: 18px; font-weight: 800; margin-top: 10px; }
+    .empty-launch-card p { font-size: 13.5px; color: var(--text-muted); max-width: 480px; margin: 8px auto 18px; }
+
+    /* ================= RIGHT SIDEBAR ================= */
+    .sidebar { display: flex; flex-direction: column; gap: 20px; }
+    .join-card {
+      background: var(--nav-dark);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+    .join-card h3 { font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .join-card p { font-size: 12.5px; color: #C7CFD8; margin-top: 8px; line-height: 1.55; }
+    .join-btn {
+      margin-top: 16px;
+      width: 100%;
+      background: #FFFFFF;
+      color: var(--text-ink);
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 11px;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+    .join-btn:hover { background: #F0EDE6; }
+    .join-sub { text-align: center; font-size: 11.5px; color: #9AA3AE; margin-top: 12px; }
+    .join-sub span { color: var(--accent-crimson); font-weight: 700; cursor: pointer; }
+
+    .stats-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 16px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-item:not(:last-child) { border-right: 1px solid var(--border-warm); }
+    .stat-icon { font-size: 15px; margin-bottom: 4px; }
+    .stat-num { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 800; color: var(--text-ink); }
+    .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+    .authors-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .author-mini {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .author-mini:hover { background: var(--bg-paper); }
+    .author-mini-left { display: flex; align-items: center; gap: 10px; }
+
+    .category-section { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--border-warm); }
+    .category-pills { display: flex; flex-wrap: wrap; gap: 12px; }
+    .cat-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: var(--shadow-sm);
+      transition: 0.2s;
+    }
+    .cat-pill:hover, .cat-pill.active {
+      border-color: var(--accent-crimson);
+      background: var(--accent-crimson);
+      color: #FFFFFF;
+    }
+
+    .avatar-circle {
+      border-radius: 50%;
+      background: var(--accent-crimson);
+      color: #FFFFFF;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .card-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-warm);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; color: var(--text-ink); }
+    .form-control {
+      width: 100%;
+      border: 1px solid var(--border-warm);
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 14px;
+      background: #FFFFFF;
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--accent-crimson); }
+
+    .btn-primary {
+      background: var(--accent-crimson);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 9px;
+      transition: 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent-crimson-hover); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-secondary {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-warm);
+      color: var(--text-ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 9px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 20, 25, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #FFFFFF;
+      border-radius: 16px;
+      max-width: 430px;
+      width: 100%;
+      padding: 26px;
+      position: relative;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-close { position: absolute; top: 14px; right: 16px; font-size: 22px; color: var(--text-muted); }
+    .auth-tabs { display: flex; gap: 18px; border-bottom: 1px solid var(--border-warm); padding-bottom: 10px; margin-bottom: 18px; }
+    .auth-tab { font-size: 14px; font-weight: 800; color: var(--text-muted); padding-bottom: 6px; }
+    .auth-tab.active { color: var(--text-ink); border-bottom: 2.5px solid var(--accent-crimson); }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--nav-dark);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: none;
+      z-index: 300;
+    }
+
+    footer { background: var(--nav-dark); color: #9AA3AE; font-size: 12.5px; margin-top: auto; padding: 24px 20px; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 1024px) {
+      .home-grid { grid-template-columns: 1fr; }
+      .stories-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .mobile-nav { display: flex; }
+      .search-box { display: none; }
+      .stories-grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="navigate('home')">
+        <div class="brand-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF">
+            <path d="M21 5.5c-1.1.5-2.3.8-3.5 1 1.3-.8 2.2-2 2.7-3.4-1.2.7-2.5 1.2-3.9 1.5-1.1-1.2-2.7-1.9-4.5-1.9-3.4 0-6.1 2.7-6.1 6.1 0 .5.1.9.2 1.4-5.1-.3-9.6-2.7-12.6-6.4-.5.9-.8 2-.8 3.1 0 2.1 1.1 4 2.7 5.1-1 0-1.9-.3-2.8-.8v.1c0 3 2.1 5.4 4.9 6-.5.1-1.1.2-1.6.2-.4 0-.8 0-1.2-.1.8 2.4 3 4.2 5.7 4.2-2.1 1.6-4.7 2.6-7.6 2.6-.5 0-1 0-1.5-.1 2.7 1.7 5.9 2.7 9.4 2.7 11.2 0 17.4-9.3 17.4-17.4v-.8c1.2-.9 2.2-1.9 3-3.1z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">THE HUMAN VOICE</div>
+          <div class="brand-sub">EVERY VOICE MATTERS. EVERY RIGHT COUNTS.</div>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" id="nav-home" onclick="navigate('home')">🏠 ഹോം</button>
+        <button class="nav-btn" id="nav-write" onclick="navigate('write')">✍️ എഴുതുക</button>
+        <button class="nav-btn" id="nav-explore" onclick="navigate('explore')">📖 വായിക്കുക</button>
+        <button class="nav-btn" id="nav-authors" onclick="navigate('authors')">👥 എഴുത്തുകാർ</button>
+        <button class="nav-btn" id="nav-about" onclick="navigate('about')">ℹ️ ഞങ്ങളെക്കുറിച്ച്</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="text" id="globalSearch" onkeyup="handleSearch(event)" placeholder="ലേഖനങ്ങൾ തിരയുക..." />
+        </div>
+        <div id="headerAuthArea" style="display:flex; gap:8px; align-items:center;"></div>
+      </div>
+    </div>
+
+    <div class="mobile-nav">
+      <button class="nav-btn" onclick="navigate('home')">ഹോം</button>
+      <button class="nav-btn" onclick="navigate('write')">എഴുതുക</button>
+      <button class="nav-btn" onclick="navigate('explore')">വായിക്കുക</button>
+      <button class="nav-btn" onclick="navigate('authors')">എഴുത്തുകാർ</button>
+      <button class="nav-btn" onclick="navigate('about')">ഞങ്ങളെക്കുറിച്ച്</button>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTENT -->
+  <main id="appRoot">
+    <div class="container" style="text-align:center; padding:60px 20px; color:var(--text-muted);">
+      ഡാറ്റാബേസുമായി ബന്ധിപ്പിക്കുന്നു... ദയവായി കാത്തിരിക്കുക.
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div><strong style="color:#fff;">THE HUMAN VOICE</strong> — ഓരോ ശബ്ദത്തിനും ഒരിടം നൽകാം.</div>
+      <div style="display:flex; gap:16px;">
+        <button style="color:#ccc;" onclick="navigate('home')">ഹോം</button>
+        <button style="color:#ccc;" onclick="navigate('explore')">വായിക്കുക</button>
+        <button style="color:#ccc;" onclick="navigate('write')">എഴുതുക</button>
+        <button style="color:#ccc;" onclick="navigate('about')">ഞങ്ങളെക്കുറിച്ച്</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LOGIN / SIGNUP MODAL -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">ലോഗിൻ</button>
+        <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">സൈൻ അപ്പ്</button>
+      </div>
+
+      <form id="loginForm" onsubmit="submitLogin(event)">
+        <div class="form-group">
+          <label class="form-label">ഇമെയിൽ (Email)</label>
+          <input class="form-control" id="loginEmail" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">പാസ്‌വേഡ് (Password)</label>
+          <input class="form-control" id="loginPass" type="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn-primary" style="width:100%;">ലോഗിൻ ചെയ്യുക</button>
+      </form>
+
+      <form id="signupForm" onsubmit="submitSignup(event)" style="display:none;">
+        <div style="background:#F7F5F0; border:1px solid #E3DFD7; padding:9px 12px; border-radius:8px; font-size:11.5px; color:#5C636A; margin-bottom:14px;">
+          ആദ്യമായി രജിസ്റ്റർ ചെയ്യുന്ന വ്യക്തിക്ക് സ്വയമേവ <strong>അഡ്മിൻ (Admin)</strong> പദവി ലഭിക്കും.
+        </div>
+        <div class="form-group">
+          <label class="form-label">പേര് (Name)</label>
+          <input class="form-control" id="regName" type="text" required placeholder="നിങ്ങളുടെ പേര്" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">ഇമെയിൽ (Email)</label>
+          <input class="form-control" id="regEmail" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">പാസ്‌വേഡ് (Minimum 6 characters)</label>
+          <input class="form-control" id="regPass" type="password" minlength="6" required placeholder="••••••••" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">ചെറുവിവരണം (Short Bio)</label>
+          <input class="form-control" id="regBio" type="text" placeholder="നിങ്ങളെക്കുറിച്ച് ഒരു വരി..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">പ്രൊഫൈൽ ചിത്രം (Profile Picture)</label>
+          <input class="form-control" id="regAvatar" type="file" accept="image/*" />
+        </div>
+        <button type="submit" id="signupSubmitBtn" class="btn-primary" style="width:100%;">അക്കൗണ്ട് തുടങ്ങുക</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- FIREBASE LIVE SDK (MODULE) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      getDoc,
+      getDocs,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      increment
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // YOUR FIREBASE CONFIGURATION
+    const firebaseConfig = {
+      apiKey: "AIzaSyCA5EZ8e2TeJAsv0YaVN0gRjnv6jTbvbhE",
+      authDomain: "the-human-voice.firebaseapp.com",
+      projectId: "the-human-voice",
+      storageBucket: "the-human-voice.firebasestorage.app",
+      messagingSenderId: "277390984833",
+      appId: "1:277390984833:web:173fee064ab9417d99af80",
+      measurementId: "G-WHT5H55FBB"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const INITIAL_CATEGORIES = [
+      { id: 'human-rights', name: 'മനുഷ്യാവകാശങ്ങൾ', icon: '🌐' },
+      { id: 'social-justice', name: 'സാമൂഹിക നീതി', icon: '⚖️' },
+      { id: 'womens-rights', name: 'സ്ത്രീകളുടെ അവകാശങ്ങൾ', icon: '♀️' },
+      { id: 'freedom-speech', name: 'അഭിപ്രായ സ്വാതന്ത്ര്യം', icon: '👥' },
+      { id: 'constitution', name: 'ഭരണഘടന', icon: '🏛️' },
+      { id: 'religious-freedom', name: 'മതസ്വാതന്ത്ര്യം', icon: '🕊️' },
+      { id: 'discrimination', name: 'വിവേചനങ്ങൾ', icon: '🚫' },
+      { id: 'personal-stories', name: 'വ്യക്തിഗത അനുഭവങ്ങൾ', icon: '✍️' }
+    ];
+
+    // Live State synced with Cloud Firestore
+    let usersList = [];
+    let articlesList = [];
+    let categoriesList = [...INITIAL_CATEGORIES];
+    let currentUserProfile = null;
+
+    let route = 'home';
+    let filterCat = 'all';
+    let searchTerm = '';
+    let viewArticleId = null;
+    let viewAuthorId = null;
+    let editArticleId = null;
+
+    window.toast = function(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      setTimeout(() => el.style.display = 'none', 3200);
+    };
+
+    // Compress image so it fits cleanly in Firestore free tier (< 350KB)
+    function compressImage(file, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve('');
+          img.src = e.target.result;
+        };
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function avatarTag(user, size = 34) {
+      if (user && user.avatar) {
+        return `<img src="${user.avatar}" class="avatar-circle" style="width:${size}px;height:${size}px;" />`;
+      }
+      const ch = user && user.name ? user.name.charAt(0).toUpperCase() : '?';
+      return `<div class="avatar-circle" style="width:${size}px;height:${size}px;font-size:${Math.round(size*0.42)}px;">${ch}</div>`;
+    }
+
+    // Real-time Listeners
+    onSnapshot(collection(db, "users"), (snap) => {
+      usersList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (auth.currentUser) {
+        currentUserProfile = usersList.find(u => u.id === auth.currentUser.uid) || currentUserProfile;
+        renderHeaderAuth();
+      }
+      render();
+    });
+
+    onSnapshot(collection(db, "articles"), (snap) => {
+      articlesList = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      render();
+    });
+
+    onSnapshot(collection(db, "categories"), (snap) => {
+      if (!snap.empty) {
+        categoriesList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      }
+    });
+
+    onAuthStateChanged(auth, async (fbUser) => {
+      if (fbUser) {
+        const userDoc = await getDoc(doc(db, "users", fbUser.uid));
+        if (userDoc.exists()) {
+          currentUserProfile = { id: fbUser.uid, ...userDoc.data() };
+        }
+      } else {
+        currentUserProfile = null;
+      }
+      renderHeaderAuth();
+      render();
+    });
+
+    // Auth Modal Controls
+    window.openAuthModal = function(tab = 'login') {
+      document.getElementById('authModal').classList.add('open');
+      switchAuthTab(tab);
+    };
+    window.closeAuthModal = function() {
+      document.getElementById('authModal').classList.remove('open');
+    };
+    window.switchAuthTab = function(tab) {
+      const login = tab === 'login';
+      document.getElementById('loginForm').style.display = login ? 'block' : 'none';
+      document.getElementById('signupForm').style.display = login ? 'none' : 'block';
+      document.getElementById('tabLogin').classList.toggle('active', login);
+      document.getElementById('tabSignup').classList.toggle('active', !login);
+    };
+
+    window.submitSignup = async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('signupSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'അക്കൗണ്ട് നിർമ്മിക്കുന്നു...';
+      try {
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim().toLowerCase();
+        const password = document.getElementById('regPass').value;
+        const bio = document.getElementById('regBio').value.trim() || 'മനുഷ്യാവകാശങ്ങൾക്കും നീതിക്കും വേണ്ടി എഴുതുന്നു.';
+        const avatar = await compressImage(document.getElementById('regAvatar').files[0], 250, 0.75);
+
+        const existingUsers = await getDocs(collection(db, "users"));
+        const isFirst = existingUsers.empty;
+
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        const profile = {
+          name,
+          email,
+          bio,
+          avatar,
+          role: isFirst ? 'admin' : 'writer',
+          joined: new Date().toLocaleDateString('ml-IN'),
+          createdAt: Date.now()
+        };
+
+        await setDoc(doc(db, "users", cred.user.uid), profile);
+        currentUserProfile = { id: cred.user.uid, ...profile };
+        renderHeaderAuth();
+        closeAuthModal();
+        e.target.reset();
+        toast(isFirst ? 'സ്വാഗതം! നിങ്ങൾക്ക് അഡ്മിൻ പദവി ലഭിച്ചിരിക്കുന്നു.' : 'രജിസ്ട്രേഷൻ പൂർത്തിയായി!');
+      } catch (err) {
+        toast('പിശക്: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'അക്കൗണ്ട് തുടങ്ങുക';
+      }
+    };
+
+    window.submitLogin = async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('loginSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'ലോഗിൻ ചെയ്യുന്നു...';
+      try {
+        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+        const pass = document.getElementById('loginPass').value;
+        await signInWithEmailAndPassword(auth, email, pass);
+        closeAuthModal();
+        e.target.reset();
+        toast('വിജയകരമായി ലോഗിൻ ചെയ്തു!');
+      } catch (err) {
+        toast('ഇമെയിലോ പാസ്‌വേഡോ തെറ്റാണ്.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'ലോഗിൻ ചെയ്യുക';
+      }
+    };
+
+    window.logout = async function() {
+      await signOut(auth);
+      currentUserProfile = null;
+      toast('ലോഗൗട്ട് ചെയ്തു.');
+      navigate('home');
+    };
+
+    function renderHeaderAuth() {
+      const box = document.getElementById('headerAuthArea');
+      if (!currentUserProfile) {
+        box.innerHTML = `
+          <button class="btn-login" onclick="openAuthModal('login')">ലോഗിൻ</button>
+          <button class="btn-signup" onclick="openAuthModal('signup')">സൈൻ അപ്പ്</button>
+        `;
+      } else {
+        box.innerHTML = `
+          <button onclick="navigate('dashboard')" style="display:flex;align-items:center;gap:8px;background:#222830;color:#fff;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:600;">
+            ${avatarTag(currentUserProfile, 24)}
+            <span>${currentUserProfile.name}</span>
+          </button>
+          ${currentUserProfile.role === 'admin' ? `<button class="btn-signup" onclick="navigate('admin')">അഡ്മിൻ</button>` : ''}
+        `;
+      }
+    }
+
+    window.navigate = function(target, id = null) {
+      route = target;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const active = document.getElementById('nav-' + target);
+      if (active) active.classList.add('active');
+
+      if (target === 'article') {
+        viewArticleId = id;
+        incrementReadCount(id);
+      }
+      if (target === 'author') viewAuthorId = id;
+      if (target === 'write') editArticleId = id;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    };
+
+    async function incrementReadCount(id) {
+      if (!id) return;
+      try {
+        await updateDoc(doc(db, "articles", id), { reads: increment(1) });
+      } catch (e) {}
+    }
+
+    window.handleSearch = function(e) {
+      searchTerm = e.target.value.trim().toLowerCase();
+      if (route !== 'explore') navigate('explore');
+      else render();
+    };
+
+    window.setFilterCat = function(cat) {
+      filterCat = cat;
+      render();
+    };
+
+    window.setSearchTerm = function(val) {
+      searchTerm = val.trim().toLowerCase();
+      render();
+    };
+
+    function render() {
+      const root = document.getElementById('appRoot');
+      if (route === 'home') root.innerHTML = homeView();
+      else if (route === 'explore') root.innerHTML = exploreView();
+      else if (route === 'write') root.innerHTML = writeView();
+      else if (route === 'article') root.innerHTML = articleView();
+      else if (route === 'authors') root.innerHTML = authorsView();
+      else if (route === 'author') root.innerHTML = singleAuthorView();
+      else if (route === 'dashboard') root.innerHTML = dashboardView();
+      else if (route === 'admin') root.innerHTML = adminView();
+      else if (route === 'about') root.innerHTML = aboutView();
+    }
+
+    function homeView() {
+      const published = articlesList.filter(a => a.status === 'published');
+      const totalReads = published.reduce((sum, a) => sum + (a.reads || 0), 0);
+
+      const topWriters = usersList.map(u => {
+        const list = published.filter(a => a.authorId === u.id);
+        return { ...u, count: list.length, reads: list.reduce((s, a) => s + (a.reads || 0), 0) };
+      }).filter(u => u.count > 0).sort((a, b) => b.reads - a.reads).slice(0, 3);
+
+      return `
+        <section class="hero">
+          <div class="hero-inner">
+            <div class="hero-content">
+              <h1 class="hero-title">
+                നിശ്ശബ്ദമാക്കപ്പെടുന്നവരുടെ
+                <span>ശബ്ദമാകാം.</span>
+              </h1>
+              <p class="hero-desc">
+                അവകാശങ്ങൾ നിഷേധിക്കപ്പെടുമ്പോൾ എഴുതുക.<br/>
+                അനുഭവങ്ങൾ പങ്കുവെക്കുക. ചിന്തകൾക്ക് ഇടം നൽകുക.
+              </p>
+              <button class="hero-cta" onclick="navigate('write')">
+                <span>✍️ + നിങ്ങളുടെ കഥ എഴുതുക</span>
+                <span>→</span>
+              </button>
+              <div class="hero-scroll">താഴേക്ക് സ്ക്രോൾ ചെയ്യുക ↓</div>
+            </div>
+
+            <div class="dec10-badge">
+              <div class="label">മനുഷ്യാവകാശ ദിനം</div>
+              <div class="date">ഡിസംബർ 10</div>
+            </div>
+          </div>
+        </section>
+
+        <div class="container">
+          <div class="home-grid">
+            <div>
+              <div class="section-header">
+                <div class="section-title">
+                  <span class="section-bar"></span>
+                  <span>ഏറ്റവും പുതിയ ലേഖനങ്ങൾ</span>
+                </div>
+                <button class="link-red" onclick="navigate('explore')">എല്ലാം കാണുക →</button>
+              </div>
+
+              ${published.length === 0 ? `
+                <div class="empty-launch-card">
+                  <div style="font-size:34px;">🕊️</div>
+                  <h3>ആദ്യത്തെ ശബ്ദമാകൂ — ഉദ്ഘാടന ലേഖനം എഴുതുക</h3>
+                  <p>THE HUMAN VOICE പ്ലാറ്റ്‌ഫോം ഔദ്യോഗികമായി ലോഞ്ച് ചെയ്തിരിക്കുന്നു. മനുഷ്യാവകാശങ്ങൾ, സാമൂഹിക നീതി, വ്യക്തിഗത അനുഭവങ്ങൾ എന്നിവയെക്കുറിച്ച് നിങ്ങളുടെ ആദ്യ ലേഖനം എഴുതൂ.</p>
+                  <button class="btn-primary" onclick="navigate('write')">+ നിങ്ങളുടെ കഥ എഴുതുക</button>
+                </div>
+              ` : `
+                <div class="stories-grid-3">
+                  ${published.slice(0, 6).map(a => storyCard(a)).join('')}
+                </div>
+              `}
+            </div>
+
+            <aside class="sidebar">
+              <div class="join-card">
+                <h3>👥 മുന്നേറ്റത്തിൽ പങ്കുചേരൂ</h3>
+                <p>സ്വന്തമായി ഒരു അക്കൗണ്ട് തുടങ്ങി വളർന്നുവരുന്ന ഈ പൊതു എഴുത്തുസമൂഹത്തിന്റെ ഭാഗമാകൂ.</p>
+                ${currentUserProfile ? `
+                  <button class="join-btn" onclick="navigate('write')">പുതിയ ലേഖനം എഴുതുക →</button>
+                ` : `
+                  <button class="join-btn" onclick="openAuthModal('signup')">ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക →</button>
+                  <div class="join-sub">നേരത്തെ അക്കൗണ്ട് ഉണ്ടോ? <span onclick="openAuthModal('login')">ലോഗിൻ ചെയ്യുക</span></div>
+                `}
+              </div>
+
+              <div class="stats-card">
+                <div class="stat-item">
+                  <div class="stat-icon">✍️</div>
+                  <div class="stat-num">${published.length}</div>
+                  <div class="stat-label">ആകെ ലേഖനങ്ങൾ</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-icon">👥</div>
+                  <div class="stat-num">${usersList.length}</div>
+                  <div class="stat-label">എഴുത്തുകാർ</div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-icon">👁️</div>
+                  <div class="stat-num">${totalReads}</div>
+                  <div class="stat-label">വായനക്കാർ</div>
+                </div>
+              </div>
+
+              <div class="authors-box">
+                <div class="section-header" style="margin-bottom:10px;">
+                  <div class="section-title" style="font-size:16px;">
+                    <span class="section-bar" style="height:18px;"></span>
+                    <span>പ്രമുഖ എഴുത്തുകാർ</span>
+                  </div>
+                  <button class="link-red" onclick="navigate('authors')">എല്ലാവരും →</button>
+                </div>
+                ${topWriters.length === 0 ? `
+                  <p style="font-size:12.5px; color:var(--text-muted);">ഇതുവരെ ലേഖനങ്ങൾ പ്രസിദ്ധീകരിച്ച എഴുത്തുകാരില്ല. നിങ്ങൾക്ക് ആദ്യത്തെയാളാകാം!</p>
+                ` : topWriters.map(w => `
+                  <div class="author-mini" onclick="navigate('author', '${w.id}')">
+                    <div class="author-mini-left">
+                      ${avatarTag(w, 38)}
+                      <div>
+                        <div style="font-size:13.5px; font-weight:700;">${w.name}</div>
+                        <div style="font-size:11px; color:var(--text-muted);">${w.count} ലേഖനങ്ങൾ • ${w.reads} വായനക്കാർ</div>
+                      </div>
+                    </div>
+                    <span>👑</span>
+                  </div>
+                `).join('')}
+              </div>
+            </aside>
+          </div>
+
+          <div class="category-section">
+            <div class="section-header">
+              <div class="section-title">
+                <span class="section-bar"></span>
+                <span>വിഭാഗങ്ങൾ അനുസരിച്ച് തിരയുക</span>
+              </div>
+              <button class="link-red" onclick="setFilterCat('all'); navigate('explore')">എല്ലാ വിഭാഗങ്ങളും →</button>
+            </div>
+            <div class="category-pills">
+              ${categoriesList.map(c => `
+                <button class="cat-pill" onclick="setFilterCat('${c.id}'); navigate('explore')">
+                  <span>${c.icon}</span>
+                  <span>${c.name}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function storyCard(art) {
+      const author = usersList.find(u => u.id === art.authorId) || { name: art.authorName || 'എഴുത്തുകാരൻ' };
+      const cat = categoriesList.find(c => c.id === art.categoryId) || { name: 'പൊതുവിഭാഗം' };
+      const img = art.coverImage || 'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80';
+      const mins = Math.max(1, Math.ceil((art.content || '').split(/\s+/).length / 150));
+
+      return `
+        <article class="story-card" onclick="navigate('article', '${art.id}')">
+          <div class="story-thumb">
+            <img src="${img}" alt="${art.title}" />
+            <span class="story-badge">${cat.name}</span>
+          </div>
+          <div class="story-body">
+            <h3 class="story-title">${art.title}</h3>
+            <div class="story-meta">
+              ${avatarTag(author, 18)}
+              <strong style="color:var(--text-ink);">${author.name}</strong>
+              <span>•</span>
+              <span>${mins} മിനിറ്റ് വായന</span>
+            </div>
+            <p class="story-excerpt">${art.subtitle || art.content}</p>
+            <div class="story-footer">
+              <span>❤️ ${(art.likes || []).length}</span>
+              <span>💬 ${(art.comments || []).length}</span>
+              <span>👁️ ${art.reads || 0}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function exploreView() {
+      let list = articlesList.filter(a => a.status === 'published');
+      if (filterCat !== 'all') list = list.filter(a => a.categoryId === filterCat);
+      if (searchTerm) {
+        list = list.filter(a => {
+          const au = usersList.find(u => u.id === a.authorId);
+          return a.title.toLowerCase().includes(searchTerm) ||
+                 (a.subtitle || '').toLowerCase().includes(searchTerm) ||
+                 a.content.toLowerCase().includes(searchTerm) ||
+                 (au && au.name.toLowerCase().includes(searchTerm));
+        });
+      }
+
+      return `
+        <div class="container">
+          <div class="section-header" style="flex-wrap:wrap; gap:12px;">
+            <div class="section-title"><span class="section-bar"></span><span>ലേഖനങ്ങൾ വായിക്കുക</span></div>
+            <input class="form-control" style="max-width:280px;" value="${searchTerm}" onkeyup="setSearchTerm(this.value)" placeholder="ലേഖനമോ എഴുത്തുകാരനെയോ തിരയുക..." />
+          </div>
+
+          <div class="category-pills" style="margin-bottom:24px;">
+            <button class="cat-pill ${filterCat === 'all' ? 'active' : ''}" onclick="setFilterCat('all')">എല്ലാം</button>
+            ${categoriesList.map(c => `
+              <button class="cat-pill ${filterCat === c.id ? 'active' : ''}" onclick="setFilterCat('${c.id}')">${c.icon} ${c.name}</button>
+            `).join('')}
+          </div>
+
+          ${list.length === 0 ? `
+            <div class="empty-launch-card">
+              <h3>ഈ വിഭാഗത്തിൽ ലേഖനങ്ങളൊന്നും ലഭ്യമല്ല</h3>
+              <p>നിങ്ങൾക്ക് ഈ വിഷയത്തിൽ ആദ്യത്തെ ലേഖനം എഴുതി പ്രസിദ്ധീകരിക്കാവുന്നതാണ്.</p>
+              <button class="btn-primary" onclick="navigate('write')">+ പുതിയ ലേഖനം എഴുതുക</button>
+            </div>
+          ` : `
+            <div class="stories-grid-3">${list.map(a => storyCard(a)).join('')}</div>
+          `}
+        </div>
+      `;
+    }
+
+    function writeView() {
+      if (!currentUserProfile) {
+        return `
+          <div class="container" style="max-width:540px;">
+            <div class="card-panel" style="text-align:center;">
+              <div style="font-size:36px;">✍️</div>
+              <h2 style="margin-top:10px;">ലേഖനം എഴുതാൻ ലോഗിൻ ചെയ്യുക</h2>
+              <p style="font-size:13.5px; color:var(--text-muted); margin:8px 0 20px;">നിങ്ങളുടെ ചിന്തകളും അനുഭവങ്ങളും പ്രസിദ്ധീകരിക്കാൻ ദയവായി ലോഗിൻ ചെയ്യുകയോ സൈൻ അപ്പ് ചെയ്യുകയോ ചെയ്യുക.</p>
+              <div style="display:flex; justify-content:center; gap:10px;">
+                <button class="btn-secondary" onclick="openAuthModal('login')">ലോഗിൻ</button>
+                <button class="btn-primary" onclick="openAuthModal('signup')">സൈൻ അപ്പ്</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const ex = editArticleId ? articlesList.find(a => a.id === editArticleId) : null;
+
+      return `
+        <div class="container" style="max-width:820px;">
+          <div class="card-panel">
+            <div class="section-header">
+              <div class="section-title"><span class="section-bar"></span><span>${ex ? 'ലേഖനം എഡിറ്റ് ചെയ്യുക' : 'പുതിയ ലേഖനം എഴുതുക'}</span></div>
+              <button class="link-red" onclick="navigate('dashboard')">എന്റെ ഡ്രാഫ്റ്റുകൾ →</button>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">ലേഖനത്തിന്റെ തലക്കെട്ട് (Article Title) *</label>
+              <input class="form-control" id="artTitle" value="${ex ? ex.title : ''}" placeholder="ഉദാ: നീതിക്കുവേണ്ടിയുള്ള ശബ്ദങ്ങൾ..." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">ഉപതലക്കെട്ട് (Subtitle)</label>
+              <input class="form-control" id="artSub" value="${ex ? ex.subtitle : ''}" placeholder="ലേഖനത്തിന്റെ ചെറുവിവരണം..." />
+            </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+              <div class="form-group">
+                <label class="form-label">വിഭാഗം (Category) *</label>
+                <select class="form-control" id="artCat">
+                  ${categoriesList.map(c => `<option value="${c.id}" ${ex && ex.categoryId === c.id ? 'selected' : ''}>${c.icon} ${c.name}</option>`).join('')}
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">കവർ ചിത്രം (Image Upload)</label>
+                <input class="form-control" id="artImg" type="file" accept="image/*" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">ലേഖനത്തിന്റെ ഉള്ളടക്കം (Main Content) *</label>
+              <textarea class="form-control" id="artBody" rows="11" placeholder="നിങ്ങളുടെ അനുഭവങ്ങളും ചിന്തകളും ഇവിടെ എഴുതുക...">${ex ? ex.content : ''}</textarea>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+              <button class="btn-secondary" id="btnDraft" onclick="savePost('draft')">ഡ്രാഫ്റ്റായി സൂക്ഷിക്കുക</button>
+              <button class="btn-primary" id="btnPub" onclick="savePost('published')">പ്രസിദ്ധീകരിക്കുക (Publish)</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.savePost = async function(status) {
+      if (!currentUserProfile) return;
+      const title = document.getElementById('artTitle').value.trim();
+      const subtitle = document.getElementById('artSub').value.trim();
+      const categoryId = document.getElementById('artCat').value;
+      const content = document.getElementById('artBody').value.trim();
+
+      if (!title || !content) { toast('തലക്കെട്ടും ഉള്ളടക്കവും നിർബന്ധമാണ്.'); return; }
+
+      const btn = document.getElementById(status === 'published' ? 'btnPub' : 'btnDraft');
+      btn.disabled = true;
+      btn.textContent = 'സേവ് ചെയ്യുന്നു...';
+
+      try {
+        const img = await compressImage(document.getElementById('artImg').files[0], 900, 0.72);
+        if (editArticleId) {
+          const existing = articlesList.find(a => a.id === editArticleId);
+          await updateDoc(doc(db, "articles", editArticleId), {
+            title,
+            subtitle,
+            categoryId,
+            content,
+            coverImage: img || (existing ? existing.coverImage : ''),
+            status
+          });
+        } else {
+          await addDoc(collection(db, "articles"), {
+            authorId: currentUserProfile.id,
+            authorName: currentUserProfile.name,
+            title,
+            subtitle,
+            categoryId,
+            content,
+            coverImage: img,
+            status,
+            reads: 0,
+            likes: [],
+            comments: [],
+            reports: [],
+            date: new Date().toLocaleDateString('ml-IN'),
+            createdAt: Date.now()
+          });
+        }
+        editArticleId = null;
+        toast(status === 'published' ? 'ലേഖനം എല്ലാവർക്കുമായി പ്രസിദ്ധീകരിച്ചു!' : 'ഡ്രാഫ്റ്റായി സേവ് ചെയ്തു.');
+        navigate(status === 'published' ? 'home' : 'dashboard');
+      } catch (err) {
+        toast('പിശക്: ' + err.message);
+        btn.disabled = false;
+      }
+    };
+
+    function articleView() {
+      const art = articlesList.find(a => a.id === viewArticleId);
+      if (!art) return `<div class="container">ലേഖനം കണ്ടെത്താനായില്ല.</div>`;
+
+      const author = usersList.find(u => u.id === art.authorId) || { id: '', name: art.authorName || 'എഴുത്തുകാരൻ' };
+      const cat = categoriesList.find(c => c.id === art.categoryId) || { name: 'പൊതുവിഭാഗം' };
+      const liked = currentUserProfile && (art.likes || []).includes(currentUserProfile.id);
+
+      return `
+        <div class="container" style="max-width:780px;">
+          <button class="link-red" style="margin-bottom:14px; display:inline-block;" onclick="navigate('explore')">← തിരികെ വായിക്കുക</button>
+          <div class="card-panel">
+            <span style="background:#FDECEB; color:var(--accent-crimson); font-size:12px; font-weight:700; padding:4px 12px; border-radius:999px;">${cat.name}</span>
+            <h1 style="font-size:26px; font-weight:800; margin-top:12px; line-height:1.3;">${art.title}</h1>
+            ${art.subtitle ? `<p style="color:var(--text-muted); margin-top:8px;">${art.subtitle}</p>` : ''}
+
+            <div onclick="if('${author.id}') navigate('author', '${author.id}')" style="display:flex; align-items:center; justify-content:space-between; padding:14px 0; margin:18px 0; border-top:1px solid var(--border-warm); border-bottom:1px solid var(--border-warm); cursor:pointer;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                ${avatarTag(author, 42)}
+                <div>
+                  <div style="font-weight:800; font-size:14px;">${author.name}</div>
+                  <div style="font-size:12px; color:var(--text-muted);">${art.date} • ${art.reads || 0} വായനക്കാർ</div>
+                </div>
+              </div>
+              <span class="link-red">പ്രൊഫൈൽ →</span>
+            </div>
+
+            ${art.coverImage ? `<img src="${art.coverImage}" style="width:100%; max-height:380px; object-fit:cover; border-radius:12px; margin-bottom:20px;" />` : ''}
+
+            <div style="font-size:15.5px; line-height:1.85; white-space:pre-line;">${art.content}</div>
+
+            <div style="margin-top:28px; padding-top:18px; border-top:1px solid var(--border-warm); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div style="display:flex; gap:10px;">
+                <button onclick="likePost('${art.id}')" class="${liked ? 'btn-primary' : 'btn-secondary'}">❤️ ഇഷ്ടപ്പെട്ടു (${(art.likes || []).length})</button>
+                <button onclick="sharePost()" class="btn-secondary">🔗 ഷെയർ</button>
+              </div>
+              <button onclick="reportPost('${art.id}')" style="font-size:12px; color:var(--text-muted); text-decoration:underline;">🚩 റിപ്പോർട്ട് ചെയ്യുക</button>
+            </div>
+
+            <div style="margin-top:26px; padding-top:20px; border-top:1px solid var(--border-warm);">
+              <h3 style="font-size:16px; font-weight:800; margin-bottom:12px;">അഭിപ്രായങ്ങൾ (${(art.comments || []).length})</h3>
+              <form onsubmit="postComment(event, '${art.id}')" style="display:flex; gap:8px; margin-bottom:16px;">
+                <input class="form-control" id="cText" required placeholder="നിങ്ങളുടെ അഭിപ്രായം എഴുതുക..." />
+                <button class="btn-primary" type="submit">പോസ്റ്റ്</button>
+              </form>
+              ${(art.comments || []).map(c => `
+                <div style="background:var(--bg-paper); padding:12px; border-radius:10px; margin-bottom:8px;">
+                  <div style="font-size:12px; font-weight:700;">${c.user} <span style="font-weight:400; color:var(--text-muted);">• ${c.date}</span></div>
+                  <div style="font-size:13px; margin-top:4px;">${c.text}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    window.likePost = async function(id) {
+      if (!currentUserProfile) { openAuthModal('login'); return; }
+      const a = articlesList.find(x => x.id === id);
+      if (!a) return;
+      const likes = a.likes || [];
+      const updated = likes.includes(currentUserProfile.id)
+        ? likes.filter(u => u !== currentUserProfile.id)
+        : [...likes, currentUserProfile.id];
+      await updateDoc(doc(db, "articles", id), { likes: updated });
+    };
+
+    window.postComment = async function(e, id) {
+      e.preventDefault();
+      if (!currentUserProfile) { openAuthModal('login'); return; }
+      const txt = document.getElementById('cText').value.trim();
+      if (!txt) return;
+      const a = articlesList.find(x => x.id === id);
+      const updated = [...(a.comments || []), {
+        user: currentUserProfile.name,
+        text: txt,
+        date: new Date().toLocaleDateString('ml-IN')
+      }];
+      await updateDoc(doc(db, "articles", id), { comments: updated });
+    };
+
+    window.sharePost = function() {
+      if (navigator.clipboard) navigator.clipboard.writeText(window.location.href);
+      toast('ലേഖനത്തിന്റെ ലിങ്ക് കോപ്പി ചെയ്തു!');
+    };
+
+    window.reportPost = async function(id) {
+      const reason = prompt('റിപ്പോർട്ട് ചെയ്യാനുള്ള കാരണം എഴുതുക:');
+      if (!reason) return;
+      const a = articlesList.find(x => x.id === id);
+      const updated = [...(a.reports || []), { reason, date: new Date().toLocaleDateString('ml-IN') }];
+      await updateDoc(doc(db, "articles", id), { reports: updated });
+      toast('റിപ്പോർട്ട് അഡ്മിന് അയച്ചിട്ടുണ്ട്.');
+    };
+
+    function authorsView() {
+      const pubs = articlesList.filter(a => a.status === 'published');
+      return `
+        <div class="container">
+          <div class="section-header"><div class="section-title"><span class="section-bar"></span><span>എഴുത്തുകാർ</span></div></div>
+          ${usersList.length === 0 ? `
+            <div class="empty-launch-card">
+              <h3>ഇതുവരെ എഴുത്തുകാർ രജിസ്റ്റർ ചെയ്തിട്ടില്ല</h3>
+              <button class="btn-primary" onclick="openAuthModal('signup')">ആദ്യ എഴുത്തുകാരനാകുക</button>
+            </div>
+          ` : `
+            <div class="stories-grid-3">
+              ${usersList.map(u => {
+                const c = pubs.filter(a => a.authorId === u.id).length;
+                return `
+                  <div class="card-panel" style="cursor:pointer;" onclick="navigate('author', '${u.id}')">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                      ${avatarTag(u, 52)}
+                      <div>
+                        <div style="font-weight:800; font-size:16px;">${u.name}</div>
+                        <div style="font-size:12px; color:var(--accent-crimson); font-weight:700;">${c} പ്രസിദ്ധീകരിച്ച ലേഖനങ്ങൾ</div>
+                      </div>
+                    </div>
+                    <p style="font-size:13px; color:var(--text-muted); margin-top:12px;">${u.bio}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function singleAuthorView() {
+      const author = usersList.find(u => u.id === viewAuthorId);
+      if (!author) return `<div class="container">എഴുത്തുകാരനെ കണ്ടെത്താനായില്ല.</div>`;
+      const arts = articlesList.filter(a => a.authorId === author.id && a.status === 'published');
+      const reads = arts.reduce((s, a) => s + (a.reads || 0), 0);
+
+      return `
+        <div class="container">
+          <div class="card-panel" style="display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:26px;">
+            ${avatarTag(author, 76)}
+            <div>
+              <h1 style="font-size:22px; font-weight:800;">${author.name}</h1>
+              <p style="font-size:13.5px; color:var(--text-muted); margin:4px 0 10px;">${author.bio}</p>
+              <div style="display:flex; gap:12px; font-size:12.5px; font-weight:700;">
+                <span>📝 ${arts.length} ലേഖനങ്ങൾ</span>
+                <span>👁️ ${reads} ആകെ വായനക്കാർ</span>
+              </div>
+            </div>
+          </div>
+          <div class="stories-grid-3">${arts.map(a => storyCard(a)).join('')}</div>
+        </div>
+      `;
+    }
+
+    function dashboardView() {
+      if (!currentUserProfile) { navigate('home'); return ''; }
+      const mine = articlesList.filter(a => a.authorId === currentUserProfile.id);
+      return `
+        <div class="container" style="max-width:900px;">
+          <div class="card-panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:22px;">
+            <div style="display:flex; align-items:center; gap:14px;">
+              ${avatarTag(currentUserProfile, 54)}
+              <div>
+                <h2 style="font-size:19px; font-weight:800;">${currentUserProfile.name}</h2>
+                <div style="font-size:12.5px; color:var(--text-muted);">${currentUserProfile.email} • ${currentUserProfile.role === 'admin' ? 'അഡ്മിൻ' : 'എഴുത്തുകാരൻ'}</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button class="btn-primary" onclick="navigate('write')">+ പുതിയ ലേഖനം</button>
+              <button class="btn-secondary" onclick="logout()">ലോഗൗട്ട്</button>
+            </div>
+          </div>
+
+          <h3 style="margin-bottom:12px;">എന്റെ ലേഖനങ്ങൾ (${mine.length})</h3>
+          ${mine.map(a => `
+            <div class="card-panel" style="padding:16px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div>
+                <span style="font-size:11px; font-weight:700; color:${a.status==='published'?'#15803D':'#B45309'};">${a.status==='published'?'പ്രസിദ്ധീകരിച്ചത്':'ഡ്രാഫ്റ്റ്'}</span>
+                <div style="font-weight:700; font-size:15px;">${a.title}</div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn-secondary" onclick="navigate('write', '${a.id}')">എഡിറ്റ്</button>
+                <button class="btn-secondary" style="color:var(--accent-crimson);" onclick="removeArt('${a.id}')">നീക്കം ചെയ്യുക</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    window.removeArt = async function(id) {
+      if (!confirm('ഈ ലേഖനം നീക്കം ചെയ്യണമോ?')) return;
+      await deleteDoc(doc(db, "articles", id));
+      toast('ലേഖനം നീക്കം ചെയ്തു.');
+    };
+
+    function adminView() {
+      if (!currentUserProfile || currentUserProfile.role !== 'admin') {
+        return `<div class="container">അഡ്മിൻ അനുമതി ആവശ്യമാണ്.</div>`;
+      }
+      const reported = articlesList.filter(a => (a.reports || []).length > 0);
+      return `
+        <div class="container" style="max-width:960px;">
+          <div class="section-header"><div class="section-title"><span class="section-bar"></span><span>അഡ്മിൻ പാനൽ</span></div></div>
+          <div class="stats-card" style="margin-bottom:22px;">
+            <div class="stat-item"><div class="stat-num">${usersList.length}</div><div class="stat-label">അംഗങ്ങൾ</div></div>
+            <div class="stat-item"><div class="stat-num">${articlesList.length}</div><div class="stat-label">ലേഖനങ്ങൾ</div></div>
+            <div class="stat-item"><div class="stat-num" style="color:var(--accent-crimson);">${reported.length}</div><div class="stat-label">റിപ്പോർട്ടുകൾ</div></div>
+          </div>
+
+          <div class="card-panel" style="margin-bottom:20px;">
+            <h3 style="margin-bottom:10px; color:var(--accent-crimson);">🚩 റിപ്പോർട്ട് ചെയ്ത ലേഖനങ്ങൾ (${reported.length})</h3>
+            ${reported.length === 0 ? `<p style="font-size:13px; color:var(--text-muted);">റിപ്പോർട്ടുകളൊന്നുമില്ല.</p>` : reported.map(a => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border-warm);">
+                <div><strong>${a.title}</strong><div style="font-size:12px; color:var(--accent-crimson);">${a.reports.map(r=>r.reason).join(', ')}</div></div>
+                <button class="btn-primary" onclick="removeArt('${a.id}')">നീക്കം ചെയ്യുക</button>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="card-panel">
+            <h3 style="margin-bottom:10px;">എല്ലാ ലേഖനങ്ങളും</h3>
+            ${articlesList.map(a => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border-warm); font-size:13.5px;">
+                <span>${a.title}</span>
+                <button class="link-red" onclick="removeArt('${a.id}')">നീക്കം ചെയ്യുക</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function aboutView() {
+      return `
+        <div class="container" style="max-width:760px;">
+          <div class="card-panel">
+            <div class="section-title" style="margin-bottom:14px;"><span class="section-bar"></span><span>ഞങ്ങളെക്കുറിച്ച്</span></div>
+            <p style="font-size:14.5px; line-height:1.8;">
+              മനുഷ്യാവകാശ ദിനമായ <strong>ഡിസംബർ 10</strong>-ന് ലോഞ്ച് ചെയ്യുന്ന ഒരു ഓപ്പൺ പബ്ലിക് ബ്ലോഗിംഗ് പ്ലാറ്റ്‌ഫോമാണ് <strong>THE HUMAN VOICE</strong>. നിശ്ശബ്ദമാക്കപ്പെടുന്നവരുടെ ശബ്ദമാകാനും, മനുഷ്യാവകാശ ലംഘനങ്ങൾ, വിവേചനങ്ങൾ, വ്യക്തിഗത അനുഭവങ്ങൾ എന്നിവ സ്വതന്ത്രമായി രേഖപ്പെടുത്താനും ഓരോ വ്യക്തിക്കും ഇവിടെ ഇടമുണ്ട്.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    renderHeaderAuth();
+    render();
+  </script>
+</body>
+</html>
