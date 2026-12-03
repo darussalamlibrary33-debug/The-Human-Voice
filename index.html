@@ -11,17 +11,17 @@
     :root {
       --bg-paper: #F5F3EE;
       --bg-card: #FFFFFF;
-      --nav-dark: #0D1622;
-      --nav-secondary: #152233;
+      --nav-dark: #0F1722;
+      --nav-secondary: #182232;
       --accent-crimson: #D93829;
-      --accent-crimson-dark: #B02316;
-      --accent-gold: #E0A83B;
+      --accent-crimson-dark: #B22417;
+      --accent-gold: #D49B35;
       --text-ink: #141920;
       --text-muted: #5A626D;
       --border-warm: #E2DFD7;
       --radius-lg: 14px;
-      --shadow-sm: 0 2px 10px rgba(13, 22, 34, 0.06);
-      --shadow-md: 0 10px 26px rgba(13, 22, 34, 0.14);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 34, 0.06);
+      --shadow-md: 0 10px 26px rgba(15, 23, 34, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -52,8 +52,8 @@
       color: #FFFFFF;
       padding: 36px 20px 28px;
       background:
-        radial-gradient(circle at 50% 58%, rgba(217, 56, 41, 0.32) 0%, rgba(13, 22, 34, 0.88) 58%, rgba(8, 13, 20, 0.97) 100%),
-        linear-gradient(135deg, #0D1622 0%, #261C1A 50%, #0D1622 100%);
+        radial-gradient(circle at 50% 58%, rgba(217, 56, 41, 0.3) 0%, rgba(15, 23, 34, 0.86) 58%, rgba(9, 13, 20, 0.96) 100%),
+        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
       transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease;
       overflow: hidden;
     }
@@ -71,7 +71,7 @@
       background: linear-gradient(135deg, #D93829 0%, rgba(217, 56, 41, 0) 75%);
       transform: rotate(-18deg);
       pointer-events: none;
-      opacity: 0.8;
+      opacity: 0.75;
     }
     .launch-ribbon-bottom {
       position: absolute;
@@ -82,7 +82,7 @@
       background: linear-gradient(315deg, #D93829 0%, rgba(217, 56, 41, 0) 75%);
       transform: rotate(-16deg);
       pointer-events: none;
-      opacity: 0.8;
+      opacity: 0.75;
     }
     .launch-center {
       max-width: 780px;
@@ -98,9 +98,9 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .launch-dove {
-      width: 82px;
-      height: 82px;
-      margin-bottom: 8px;
+      width: 74px;
+      height: 74px;
+      margin-bottom: 10px;
       filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45));
       animation: floatDove 3.6s ease-in-out infinite;
     }
@@ -165,7 +165,7 @@
       display: inline-flex;
       align-items: center;
       gap: 16px;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
       animation: pulseGlow 2.4s infinite;
     }
     .launch-enter-btn:hover { transform: scale(1.04); }
@@ -216,7 +216,7 @@
     }
     .site-wrapper.revealed { opacity: 1; transform: translateY(0); }
 
-    /* ================= TOP HEADER (EXACT REFERENCE MODEL) ================= */
+    /* ================= TOP HEADER (MATCHING NEW MOCKUP) ================= */
     .topbar {
       background: var(--nav-dark);
       color: #FFFFFF;
@@ -226,10 +226,10 @@
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .topbar-inner {
-      max-width: 1340px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 0 20px;
-      height: 70px;
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -262,7 +262,7 @@
     .brand-title span { color: var(--accent-crimson); }
     .brand-sub {
       font-family: 'Inter', sans-serif;
-      font-size: 8.8px;
+      font-size: 9px;
       font-weight: 600;
       color: #CBD5E1;
       letter-spacing: 0.7px;
@@ -275,7 +275,7 @@
       color: #CBD5E1;
       font-size: 13px;
       font-weight: 600;
-      padding: 8px 11px;
+      padding: 8px 12px;
       border-radius: 8px;
       display: flex;
       align-items: center;
@@ -337,7 +337,7 @@
     .btn-signup:hover { background: var(--accent-crimson-dark); }
 
     /* Mobile Search & Bottom Nav */
-    .mobile-search-bar { display: none; background: #142030; padding: 8px 16px 12px; }
+    .mobile-search-bar { display: none; background: #16202E; padding: 8px 16px 12px; }
     .mobile-search-inner {
       background: rgba(255,255,255,0.1);
       border-radius: 10px;
@@ -378,27 +378,18 @@
     .bnav-item .ico { font-size: 18px; line-height: 1; }
     .bnav-item.active { color: var(--accent-crimson); background: #FDECEB; }
 
-    /* ================= HERO BANNER (GOLDEN SUNRISE + SCALES + BIRDS + COURTHOUSE) ================= */
+    /* ================= HERO BANNER (MATCHING GOLDEN SUNRISE + SCALES MOCKUP) ================= */
     .hero {
       position: relative;
-      background: linear-gradient(95deg, #0D1622 0%, #162436 42%, #8C6834 74%, #E8C57B 100%);
+      background:
+        linear-gradient(92deg, rgba(13, 21, 32, 0.96) 0%, rgba(16, 25, 38, 0.86) 44%, rgba(28, 35, 44, 0.36) 76%, rgba(15, 23, 34, 0.58) 100%),
+        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1800&q=85') center 35%/cover no-repeat;
       color: #FFFFFF;
-      padding: 50px 20px 44px;
+      padding: 52px 20px 44px;
       border-bottom: 1px solid var(--border-warm);
-      overflow: hidden;
-    }
-    .hero-artwork {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
     }
     .hero-inner {
-      position: relative;
-      z-index: 2;
-      max-width: 1340px;
+      max-width: 1320px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -412,15 +403,13 @@
       font-weight: 800;
       line-height: 1.22;
       letter-spacing: -0.4px;
-      text-shadow: 0 3px 16px rgba(13, 22, 34, 0.7);
     }
     .hero-title span { color: var(--accent-crimson); display: block; }
     .hero-desc {
       margin-top: 14px;
       font-size: 15px;
-      color: #F1F5F9;
+      color: #E2E8F0;
       line-height: 1.65;
-      text-shadow: 0 2px 10px rgba(13, 22, 34, 0.7);
     }
     .hero-cta {
       margin-top: 24px;
@@ -433,7 +422,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 8px 20px rgba(217, 56, 41, 0.5);
+      box-shadow: 0 8px 20px rgba(217, 56, 41, 0.45);
       transition: 0.2s;
     }
     .hero-cta:hover { background: var(--accent-crimson-dark); transform: translateY(-1px); }
@@ -452,11 +441,11 @@
     .dec10-badge .date { font-size: 18px; font-weight: 900; color: var(--accent-crimson); margin-top: 2px; }
 
     /* ================= MAIN CONTAINER & MOCKUP GRID ================= */
-    .container { max-width: 1340px; margin: 0 auto; padding: 28px 20px; width: 100%; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 28px 20px; width: 100%; }
 
     .top-home-grid {
       display: grid;
-      grid-template-columns: 1fr 375px;
+      grid-template-columns: 1fr 370px;
       gap: 26px;
       align-items: stretch;
     }
@@ -467,6 +456,7 @@
     .link-red { color: var(--accent-crimson); font-size: 13px; font-weight: 700; white-space: nowrap; }
     .link-red:hover { text-decoration: underline; }
 
+    /* Empty Launch Card matching Quill & Paper Icon in Mockup */
     .empty-launch-card {
       background: var(--bg-card);
       border: 1px solid var(--border-warm);
@@ -497,13 +487,13 @@
       transition: transform 0.2s, box-shadow 0.2s;
     }
     .story-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-    .story-thumb { position: relative; height: 160px; background: #152233; }
+    .story-thumb { position: relative; height: 160px; background: #182232; }
     .story-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .story-badge {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(13, 22, 34, 0.88);
+      background: rgba(15, 23, 34, 0.88);
       color: #FFFFFF;
       font-size: 11px;
       font-weight: 600;
@@ -535,30 +525,20 @@
       color: var(--text-muted);
     }
 
-    /* ================= RIGHT SIDEBAR (JOIN CARD WITH RAISED FISTS ARTWORK + STATS) ================= */
+    /* ================= RIGHT SIDEBAR (JOIN CARD WITH FIST SILHOUETTE + STATS) ================= */
     .sidebar { display: flex; flex-direction: column; gap: 16px; }
     .join-card {
-      position: relative;
-      background: linear-gradient(125deg, #0D1622 0%, #1A2B42 58%, #364B63 100%);
+      background:
+        linear-gradient(105deg, rgba(15, 23, 34, 0.95) 0%, rgba(18, 28, 42, 0.85) 60%, rgba(28, 38, 52, 0.68) 100%),
+        url('https://images.unsplash.com/photo-1591189863430-ab87e120f312?auto=format&fit=crop&w=800&q=80') right center/cover no-repeat;
       color: #FFFFFF;
       border-radius: var(--radius-lg);
       padding: 22px;
       box-shadow: var(--shadow-md);
       border: 1px solid rgba(255,255,255,0.08);
-      overflow: hidden;
     }
-    .join-fists-art {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 160px;
-      height: 170px;
-      pointer-events: none;
-      opacity: 0.45;
-    }
-    .join-card-content { position: relative; z-index: 2; }
     .join-card h3 { font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .join-card p { font-size: 12.5px; color: #CBD5E1; margin-top: 8px; line-height: 1.55; max-width: 250px; }
+    .join-card p { font-size: 12.5px; color: #CBD5E1; margin-top: 8px; line-height: 1.55; max-width: 260px; }
     .join-btn {
       margin-top: 16px;
       background: var(--accent-crimson);
@@ -698,7 +678,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(13, 22, 34, 0.78);
+      background: rgba(15, 23, 34, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -742,27 +722,17 @@
       text-align: center;
     }
 
-    /* ================= ARCHITECTURAL FOOTER (WITH CAPITOL SILHOUETTE ARTWORK) ================= */
+    /* ================= ARCHITECTURAL FOOTER (MATCHING MOCKUP) ================= */
     footer {
-      position: relative;
-      background: linear-gradient(180deg, #0D1622 0%, #091019 100%);
+      background:
+        linear-gradient(180deg, rgba(15, 23, 34, 0.94) 0%, rgba(11, 17, 26, 0.98) 100%),
+        url('https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
       color: #CBD5E1;
       margin-top: auto;
       border-top: 1px solid rgba(255,255,255,0.08);
-      overflow: hidden;
-    }
-    .footer-capitol-art {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: 0.14;
     }
     .footer-main {
-      position: relative;
-      z-index: 2;
-      max-width: 1340px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 24px 20px 18px;
       display: flex;
@@ -802,9 +772,7 @@
     }
     .social-circle:hover { background: var(--accent-crimson); border-color: var(--accent-crimson); }
     .footer-bottom {
-      position: relative;
-      z-index: 2;
-      max-width: 1340px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 12px 20px 18px;
       display: flex;
@@ -817,6 +785,7 @@
       color: #94A3B8;
     }
 
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
     @media (max-width: 1080px) {
       .top-home-grid { grid-template-columns: 1fr; }
       .bottom-home-grid { grid-template-columns: 1fr; }
@@ -856,11 +825,8 @@
     <div class="launch-ribbon-bottom"></div>
 
     <div class="launch-center">
-      <!-- Olive-branch Dove Emblem matching Reference Image -->
-      <svg class="launch-dove" viewBox="0 0 80 70" fill="none">
-        <path d="M44 26C48 16 58 10 67 11C62 17 58 23 56 29C63 29 70 32 74 37C65 38 57 38 51 36C48 45 41 52 30 55C33 49 34 44 33 40C25 43 17 42 10 38C17 35 23 31 27 26C19 23 13 18 9 11C19 13 28 18 35 25C38 22 41 23 44 26Z" fill="#FFFFFF"/>
-        <path d="M58 14C63 11 69 9 74 10M64 11L67 7M68 10L72 7" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-        <path d="M12 58C28 50 52 50 68 58" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+      <svg class="launch-dove" viewBox="0 0 24 24" fill="#FFFFFF">
+        <path d="M21 5.5c-1.1.5-2.3.8-3.5 1 1.3-.8 2.2-2 2.7-3.4-1.2.7-2.5 1.2-3.9 1.5-1.1-1.2-2.7-1.9-4.5-1.9-3.4 0-6.1 2.7-6.1 6.1 0 .5.1.9.2 1.4-5.1-.3-9.6-2.7-12.6-6.4-.5.9-.8 2-.8 3.1 0 2.1 1.1 4 2.7 5.1-1 0-1.9-.3-2.8-.8v.1c0 3 2.1 5.4 4.9 6-.5.1-1.1.2-1.6.2-.4 0-.8 0-1.2-.1.8 2.4 3 4.2 5.7 4.2-2.1 1.6-4.7 2.6-7.6 2.6-.5 0-1 0-1.5-.1 2.7 1.7 5.9 2.7 9.4 2.7 11.2 0 17.4-9.3 17.4-17.4v-.8c1.2-.9 2.2-1.9 3-3.1z"/>
       </svg>
 
       <div class="launch-brand">THE HUMAN <span>VOICE</span></div>
@@ -895,11 +861,8 @@
       <div class="topbar-inner">
         <div class="brand" onclick="navigate('home')">
           <div class="brand-icon">
-            <!-- Exact Olive-Branch Dove Logo from Reference Mockup -->
-            <svg width="34" height="30" viewBox="0 0 80 70" fill="none">
-              <path d="M44 26C48 16 58 10 67 11C62 17 58 23 56 29C63 29 70 32 74 37C65 38 57 38 51 36C48 45 41 52 30 55C33 49 34 44 33 40C25 43 17 42 10 38C17 35 23 31 27 26C19 23 13 18 9 11C19 13 28 18 35 25C38 22 41 23 44 26Z" fill="#FFFFFF"/>
-              <path d="M58 14C63 11 69 9 74 10M64 11L67 7M68 10L72 7" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M12 58C28 50 52 50 68 58" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M21 5.5c-1.1.5-2.3.8-3.5 1 1.3-.8 2.2-2 2.7-3.4-1.2.7-2.5 1.2-3.9 1.5-1.1-1.2-2.7-1.9-4.5-1.9-3.4 0-6.1 2.7-6.1 6.1 0 .5.1.9.2 1.4-5.1-.3-9.6-2.7-12.6-6.4-.5.9-.8 2-.8 3.1 0 2.1 1.1 4 2.7 5.1-1 0-1.9-.3-2.8-.8v.1c0 3 2.1 5.4 4.9 6-.5.1-1.1.2-1.6.2-.4 0-.8 0-1.2-.1.8 2.4 3 4.2 5.7 4.2-2.1 1.6-4.7 2.6-7.6 2.6-.5 0-1 0-1.5-.1 2.7 1.7 5.9 2.7 9.4 2.7 11.2 0 17.4-9.3 17.4-17.4v-.8c1.2-.9 2.2-1.9 3-3.1z"/>
             </svg>
           </div>
           <div>
@@ -965,24 +928,12 @@
       </div>
     </main>
 
-    <!-- ARCHITECTURAL FOOTER (EXACT REFERENCE MODEL) -->
+    <!-- ARCHITECTURAL FOOTER (MATCHING MOCKUP) -->
     <footer>
-      <!-- Courthouse & Columns Silhouette SVG -->
-      <svg class="footer-capitol-art" viewBox="0 0 1440 160" preserveAspectRatio="none">
-        <path d="M0 160V125H320V95H380L460 55L540 95H600V125H1440V160H0Z" fill="#FFFFFF"/>
-        <rect x="350" y="95" width="14" height="30" fill="#0D1622"/>
-        <rect x="385" y="95" width="14" height="30" fill="#0D1622"/>
-        <rect x="420" y="95" width="14" height="30" fill="#0D1622"/>
-        <rect x="455" y="95" width="14" height="30" fill="#0D1622"/>
-        <rect x="490" y="95" width="14" height="30" fill="#0D1622"/>
-        <rect x="525" y="95" width="14" height="30" fill="#0D1622"/>
-      </svg>
-
       <div class="footer-main">
         <div class="footer-brand-group">
-          <svg width="28" height="24" viewBox="0 0 80 70" fill="none">
-            <path d="M44 26C48 16 58 10 67 11C62 17 58 23 56 29C63 29 70 32 74 37C65 38 57 38 51 36C48 45 41 52 30 55C33 49 34 44 33 40C25 43 17 42 10 38C17 35 23 31 27 26C19 23 13 18 9 11C19 13 28 18 35 25C38 22 41 23 44 26Z" fill="#FFFFFF"/>
-            <path d="M58 14C63 11 69 9 74 10" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF">
+            <path d="M21 5.5c-1.1.5-2.3.8-3.5 1 1.3-.8 2.2-2 2.7-3.4-1.2.7-2.5 1.2-3.9 1.5-1.1-1.2-2.7-1.9-4.5-1.9-3.4 0-6.1 2.7-6.1 6.1 0 .5.1.9.2 1.4-5.1-.3-9.6-2.7-12.6-6.4-.5.9-.8 2-.8 3.1 0 2.1 1.1 4 2.7 5.1-1 0-1.9-.3-2.8-.8v.1c0 3 2.1 5.4 4.9 6-.5.1-1.1.2-1.6.2-.4 0-.8 0-1.2-.1.8 2.4 3 4.2 5.7 4.2-2.1 1.6-4.7 2.6-7.6 2.6-.5 0-1 0-1.5-.1 2.7 1.7 5.9 2.7 9.4 2.7 11.2 0 17.4-9.3 17.4-17.4v-.8c1.2-.9 2.2-1.9 3-3.1z"/>
           </svg>
           <div class="footer-brand-title">THE HUMAN <span>VOICE</span></div>
           <span class="footer-sep"></span>
@@ -1379,82 +1330,8 @@
       }).filter(u => u.count > 0).sort((a, b) => b.reads - a.reads).slice(0, 2);
 
       return `
-        <!-- HERO BANNER WITH GOLDEN SUNRISE, SCALES OF JUSTICE, BIRDS & COURTHOUSE ARTWORK -->
+        <!-- HERO BANNER -->
         <section class="hero">
-          <svg class="hero-artwork" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <radialGradient id="sunGlow" cx="72%" cy="46%" r="48%">
-                <stop offset="0%" stop-color="#FFF7DC" stop-opacity="0.95"/>
-                <stop offset="35%" stop-color="#F6C86E" stop-opacity="0.72"/>
-                <stop offset="70%" stop-color="#8A6332" stop-opacity="0.32"/>
-                <stop offset="100%" stop-color="#0D1622" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="darkLeftFade" x1="0%" y1="0%" x2="72%" y2="0%">
-                <stop offset="0%" stop-color="#0D1622" stop-opacity="0.98"/>
-                <stop offset="58%" stop-color="#0D1622" stop-opacity="0.86"/>
-                <stop offset="100%" stop-color="#0D1622" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Golden Sunrise Glow -->
-            <rect width="1440" height="420" fill="url(#sunGlow)"/>
-
-            <!-- Sun Rays -->
-            <g opacity="0.22" fill="#FFF8E1">
-              <polygon points="1030,190 680,0 760,0"/>
-              <polygon points="1030,190 860,0 930,0"/>
-              <polygon points="1030,190 1120,0 1190,0"/>
-              <polygon points="1030,190 1320,0 1410,0"/>
-              <polygon points="1030,190 1440,120 1440,210"/>
-            </g>
-
-            <!-- Classical Courthouse Pillars on Right -->
-            <g fill="#26221E" opacity="0.52">
-              <polygon points="1040,195 1230,130 1420,195"/>
-              <rect x="1060" y="195" width="340" height="16"/>
-              <rect x="1080" y="211" width="18" height="170"/>
-              <rect x="1125" y="211" width="18" height="170"/>
-              <rect x="1170" y="211" width="18" height="170"/>
-              <rect x="1215" y="211" width="18" height="170"/>
-              <rect x="1260" y="211" width="18" height="170"/>
-              <rect x="1305" y="211" width="18" height="170"/>
-              <rect x="1350" y="211" width="18" height="170"/>
-            </g>
-
-            <!-- Flying Birds Silhouette -->
-            <g stroke="#1C1917" stroke-width="3.2" fill="none" stroke-linecap="round" opacity="0.72">
-              <path d="M695 95 Q710 80 722 95 Q734 80 749 95"/>
-              <path d="M748 76 Q760 63 770 76 Q780 63 792 76"/>
-              <path d="M690 142 Q702 130 712 142 Q722 130 734 142"/>
-              <path d="M1115 92 Q1127 80 1137 92 Q1147 80 1159 92"/>
-              <path d="M1170 74 Q1180 64 1188 74 Q1196 64 1206 74"/>
-            </g>
-
-            <!-- Hand Holding Scales of Justice Silhouette -->
-            <g fill="#161412" stroke="#161412" opacity="0.88">
-              <!-- Forearm & Fist -->
-              <path d="M875 420 L885 215 Q885 190 908 190 Q930 190 930 215 L938 420 Z"/>
-              <rect x="880" y="168" width="56" height="44" rx="14"/>
-              <!-- Center Pillar & Crossbeam -->
-              <rect x="903" y="102" width="10" height="72" rx="4"/>
-              <path d="M785 112 Q908 92 1031 112" stroke-width="7" fill="none" stroke-linecap="round"/>
-              <!-- Left Scale Chains & Pan -->
-              <line x1="792" y1="112" x2="758" y2="218" stroke-width="2.5"/>
-              <line x1="792" y1="112" x2="826" y2="218" stroke-width="2.5"/>
-              <path d="M745 218 Q792 246 839 218 Z"/>
-              <!-- Right Scale Chains & Pan -->
-              <line x1="1024" y1="112" x2="990" y2="218" stroke-width="2.5"/>
-              <line x1="1024" y1="112" x2="1058" y2="218" stroke-width="2.5"/>
-              <path d="M977 218 Q1024 246 1071 218 Z"/>
-            </g>
-
-            <!-- Crowd & Raised Fists Silhouette along Bottom -->
-            <path d="M0 420 L0 365 Q45 345 90 368 Q140 340 195 366 Q260 338 330 365 Q410 342 490 366 Q580 335 660 362 L675 305 L692 305 L695 360 Q760 335 830 362 Q920 332 1010 362 L1022 296 L1040 296 L1044 360 Q1130 332 1220 360 L1234 310 L1250 310 L1255 362 Q1350 340 1440 365 L1440 420 Z" fill="#0D1622" opacity="0.92"/>
-
-            <!-- Left Dark Gradient Overlay for Crisp Text Readability -->
-            <rect width="1440" height="420" fill="url(#darkLeftFade)"/>
-          </svg>
-
           <div class="hero-inner">
             <div class="hero-content">
               <h1 class="hero-title">
@@ -1493,12 +1370,13 @@
 
               ${published.length === 0 ? `
                 <div class="empty-launch-card" onclick="navigate('write')" style="cursor:pointer;">
+                  <!-- Feather & Paper SVG matching Mockup -->
                   <svg width="56" height="56" viewBox="0 0 64 64" fill="none">
                     <rect x="14" y="10" width="30" height="40" rx="4" fill="#F5F3EE" stroke="#94A3B8" stroke-width="2"/>
                     <line x1="20" y1="20" x2="36" y2="20" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
                     <line x1="20" y1="27" x2="34" y2="27" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
                     <line x1="20" y1="34" x2="30" y2="34" stroke="#94A3B8" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M48 12C39 18 33 29 31 44L35 46C39 34 45 25 53 18C51 15 50 13 48 12Z" fill="#0D1622"/>
+                    <path d="M48 12C39 18 33 29 31 44L35 46C39 34 45 25 53 18C51 15 50 13 48 12Z" fill="#1E293B"/>
                   </svg>
                   <h3>ആദ്യത്തെ ശബ്ദമാകൂ — ഉദ്ഘാടന ലേഖനം എഴുതുക</h3>
                   <p>THE HUMAN VOICE പ്ലാറ്റ്‌ഫോം ഔദ്യോഗികമായി പ്രവർത്തനമാരംഭിച്ചിരിക്കുന്നു. മനുഷ്യാവകാശങ്ങൾ, സാമൂഹിക നീതി, വ്യക്തിഗത അനുഭവങ്ങൾ എന്നിവയെക്കുറിച്ച് നിങ്ങളുടെ ആദ്യ ലേഖനം എഴുതൂ.</p>
@@ -1513,26 +1391,14 @@
             <!-- RIGHT SIDEBAR -->
             <aside class="sidebar">
               <div class="join-card">
-                <!-- Raised Fists Silhouette Artwork inside Join Card -->
-                <svg class="join-fists-art" viewBox="0 0 200 200" fill="none">
-                  <path d="M115 200 L120 95 Q120 80 135 80 Q150 80 150 95 L154 200 Z" fill="#070C14"/>
-                  <rect x="116" y="65" width="38" height="30" rx="10" fill="#070C14"/>
-                  <path d="M65 200 L70 125 Q70 112 82 112 Q94 112 94 125 L98 200 Z" fill="#070C14"/>
-                  <rect x="67" y="100" width="30" height="24" rx="8" fill="#070C14"/>
-                  <path d="M162 200 L165 118 Q165 106 177 106 Q189 106 189 118 L192 200 Z" fill="#070C14"/>
-                  <rect x="163" y="94" width="28" height="22" rx="7" fill="#070C14"/>
-                </svg>
-
-                <div class="join-card-content">
-                  <h3>👥 മുന്നേറ്റത്തിൽ പങ്കുചേരൂ</h3>
-                  <p>സ്വന്തമായി ഒരു അക്കൗണ്ട് തുടങ്ങി വളർന്നുവരുന്ന ഈ പൊതു എഴുത്തുസമൂഹത്തിന്റെ ഭാഗമാകൂ.</p>
-                  ${currentUserProfile ? `
-                    <button class="join-btn" onclick="navigate('write')">പുതിയ ലേഖനം എഴുതുക →</button>
-                  ` : `
-                    <button class="join-btn" onclick="openAuthModal('signup')">ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക →</button>
-                    <div class="join-sub">നേരത്തെ അക്കൗണ്ട് ഉണ്ടോ? <span onclick="openAuthModal('login')">ലോഗിൻ ചെയ്യുക</span></div>
-                  `}
-                </div>
+                <h3>👥 മുന്നേറ്റത്തിൽ പങ്കുചേരൂ</h3>
+                <p>സ്വന്തമായി ഒരു അക്കൗണ്ട് തുടങ്ങി വളർന്നുവരുന്ന ഈ പൊതു എഴുത്തുസമൂഹത്തിന്റെ ഭാഗമാകൂ.</p>
+                ${currentUserProfile ? `
+                  <button class="join-btn" onclick="navigate('write')">പുതിയ ലേഖനം എഴുതുക →</button>
+                ` : `
+                  <button class="join-btn" onclick="openAuthModal('signup')">ഇപ്പോൾ രജിസ്റ്റർ ചെയ്യുക →</button>
+                  <div class="join-sub">നേരത്തെ അക്കൗണ്ട് ഉണ്ടോ? <span onclick="openAuthModal('login')">ലോഗിൻ ചെയ്യുക</span></div>
+                `}
               </div>
 
               <div class="stats-card">
