@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <title>THE HUMAN VOICE — നിശ്ശബ്ദമാക്കപ്പെടുന്നവരുടെ ശബ്ദമാകാം</title>
+  <title>THE HUMAN VOICE — നീതിയുടെയും അവകാശങ്ങളുടെയും ശബ്ദമാകാം</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -38,253 +38,191 @@
     button, input, select, textarea { font-family: inherit; }
     button { cursor: pointer; border: none; background: none; }
 
-    /* ================= CINEMATIC LAUNCH INTRO OVERLAY ================= */
-    #launchIntro {
+    /* ================= CINEMATIC LAUNCH WELCOME OVERLAY ================= */
+    .launch-screen {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background:
-        radial-gradient(circle at 50% 62%, rgba(235, 145, 70, 0.34) 0%, rgba(28, 37, 54, 0.78) 48%, rgba(11, 15, 23, 0.96) 100%),
-        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
-      color: #FFFFFF;
       display: flex;
       flex-direction: column;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       text-align: center;
-      padding: 28px 18px 18px;
+      color: #FFFFFF;
+      padding: 36px 20px 28px;
+      background:
+        radial-gradient(circle at 50% 58%, rgba(200, 55, 45, 0.28) 0%, rgba(15, 22, 34, 0.86) 58%, rgba(9, 13, 20, 0.96) 100%),
+        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.85s ease;
       overflow: hidden;
-      transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.9s ease;
     }
-    #launchIntro.curtain-open {
-      transform: translateY(-105%);
+    .launch-screen.opening {
+      transform: translateY(-100%) scale(1.04);
       opacity: 0;
       pointer-events: none;
     }
-
-    /* Decorative Flowing Crimson Silk Ribbons */
-    .ribbon-top-left {
+    .launch-ribbon-top {
       position: absolute;
-      top: -30px;
+      top: -40px;
       left: -40px;
-      width: 340px;
-      height: 180px;
+      width: 240px;
+      height: 130px;
+      background: linear-gradient(135deg, #B91C1C 0%, rgba(185, 28, 28, 0) 75%);
+      transform: rotate(-18deg);
       pointer-events: none;
-      opacity: 0.9;
-      animation: ribbonWave 6s ease-in-out infinite alternate;
+      opacity: 0.75;
     }
-    .ribbon-bottom-right {
+    .launch-ribbon-bottom {
       position: absolute;
-      bottom: -20px;
-      right: -30px;
-      width: 360px;
-      height: 190px;
+      bottom: -45px;
+      right: -45px;
+      width: 280px;
+      height: 150px;
+      background: linear-gradient(315deg, #B91C1C 0%, rgba(185, 28, 28, 0) 75%);
+      transform: rotate(-16deg);
       pointer-events: none;
-      opacity: 0.92;
-      animation: ribbonWave 7s ease-in-out infinite alternate-reverse;
+      opacity: 0.75;
     }
-
-    @keyframes ribbonWave {
-      0% { transform: translateY(0px) rotate(0deg) scale(1); }
-      100% { transform: translateY(10px) rotate(2deg) scale(1.04); }
-    }
-
-    /* Floating Birds */
-    .intro-birds {
-      position: absolute;
-      top: 12%;
-      right: 12%;
-      opacity: 0.65;
-      pointer-events: none;
-      animation: birdsDrift 8s ease-in-out infinite alternate;
-    }
-    @keyframes birdsDrift {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(-18px, -12px); }
-    }
-
-    .intro-center {
-      position: relative;
-      z-index: 2;
-      max-width: 820px;
-      width: 100%;
+    .launch-center {
+      max-width: 780px;
       margin: auto 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-    }
-
-    /* Dove + Arc */
-    .intro-dove-wrap {
-      position: relative;
-      width: 220px;
-      height: 86px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 4px;
-      animation: fadeUpIntro 0.9s ease-out both;
-    }
-    .intro-dove {
-      animation: doveHover 3.2s ease-in-out infinite;
-      filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45));
-    }
-    #launchIntro.curtain-open .intro-dove {
-      animation: doveFlyAway 0.9s ease-in forwards;
-    }
-
-    @keyframes doveHover {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-7px) rotate(2deg); }
-    }
-    @keyframes doveFlyAway {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(120px, -140px) scale(1.25); opacity: 0; }
-    }
-
-    .intro-brand {
-      font-family: 'Inter', sans-serif;
-      font-size: clamp(32px, 6vw, 60px);
-      font-weight: 900;
-      letter-spacing: 1px;
-      line-height: 1.05;
-      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.65);
-      animation: fadeUpIntro 1s ease-out 0.15s both;
-    }
-    .intro-brand .red { color: #E0352B; }
-
-    .intro-tagline-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 8px;
-      width: 100%;
-      animation: fadeUpIntro 1s ease-out 0.3s both;
-    }
-    .intro-line {
-      height: 1px;
-      width: 55px;
-      background: rgba(255,255,255,0.45);
-    }
-    .intro-tagline {
-      font-family: 'Inter', sans-serif;
-      font-size: clamp(10px, 1.8vw, 13.5px);
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: #E8ECF2;
-    }
-
-    .intro-ml-heading {
-      margin-top: 24px;
-      font-size: clamp(23px, 4.3vw, 40px);
-      font-weight: 800;
-      line-height: 1.3;
-      text-shadow: 0 4px 18px rgba(0,0,0,0.7);
-      animation: fadeUpIntro 1s ease-out 0.45s both;
-    }
-    .intro-ml-heading span {
-      color: #E5392E;
-      display: inline-block;
-    }
-
-    .intro-sub-pillars {
-      margin-top: 10px;
-      font-family: 'Inter', sans-serif;
-      font-size: clamp(12px, 2vw, 15.5px);
-      font-weight: 500;
-      color: #F0F3F7;
-      letter-spacing: 0.4px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.75);
-      animation: fadeUpIntro 1s ease-out 0.6s both;
-    }
-
-    /* Enter the Platform Button */
-    .enter-btn {
-      margin-top: 30px;
-      background: linear-gradient(180deg, #D9382E 0%, #9E1F18 100%);
-      border: 2px solid rgba(255, 195, 185, 0.55);
-      color: #FFFFFF;
-      padding: 12px 16px 12px 30px;
-      border-radius: 999px;
-      font-family: 'Inter', sans-serif;
-      font-size: clamp(16px, 2.5vw, 19px);
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 16px;
-      box-shadow: 0 0 28px rgba(217, 56, 46, 0.65), 0 10px 25px rgba(0,0,0,0.5);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      animation: fadeUpIntro 1s ease-out 0.75s both, pulseGlow 2.4s infinite 1.8s;
-    }
-    .enter-btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 38px rgba(229, 57, 46, 0.9), 0 12px 30px rgba(0,0,0,0.6);
-    }
-    .enter-btn:active { transform: scale(0.98); }
-    .enter-btn-circle {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      color: #B4231B;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 900;
-      transition: transform 0.25s ease;
-    }
-    .enter-btn:hover .enter-btn-circle { transform: translateX(3px); }
-
-    .click-hint {
-      margin-top: 14px;
-      font-family: 'Inter', sans-serif;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      color: rgba(255,255,255,0.8);
-      animation: fadeUpIntro 1s ease-out 0.9s both;
-    }
-
-    .mouse-cue {
-      margin-top: 12px;
-      width: 24px;
-      height: 38px;
-      border: 1.8px solid rgba(255,255,255,0.7);
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      color: #FFFFFF;
-      animation: bounceCue 1.8s infinite;
-    }
-
-    .intro-footer-strip {
-      position: relative;
       z-index: 2;
-      width: 100%;
-      padding-top: 12px;
-      font-family: 'Inter', sans-serif;
-      font-size: clamp(10px, 1.8vw, 12.5px);
-      font-weight: 600;
-      letter-spacing: 3.5px;
-      color: rgba(255,255,255,0.88);
-      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+      animation: fadeUpIntro 1s ease forwards;
     }
-
     @keyframes fadeUpIntro {
       from { opacity: 0; transform: translateY(22px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 24px rgba(217, 56, 46, 0.6), 0 10px 25px rgba(0,0,0,0.5); }
-      50% { box-shadow: 0 0 42px rgba(235, 65, 55, 0.95), 0 10px 28px rgba(0,0,0,0.55); }
+    .launch-dove {
+      width: 74px;
+      height: 74px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 6px 18px rgba(0,0,0,0.45));
+      animation: floatDove 3.6s ease-in-out infinite;
     }
-    @keyframes bounceCue {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
+    @keyframes floatDove {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .launch-brand {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(28px, 5.5vw, 50px);
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      line-height: 1.05;
+      text-transform: uppercase;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.55);
+    }
+    .launch-brand span { color: #E03A2E; }
+    .launch-tagline {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(10px, 2vw, 12.5px);
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: #E2E8F0;
+    }
+    .launch-tagline::before, .launch-tagline::after {
+      content: "";
+      width: 44px;
+      height: 1px;
+      background: rgba(255,255,255,0.45);
+    }
+    .launch-ml-headline {
+      margin-top: 26px;
+      font-size: clamp(23px, 4.4vw, 40px);
+      font-weight: 800;
+      line-height: 1.3;
+      text-shadow: 0 4px 22px rgba(0,0,0,0.65);
+    }
+    .launch-ml-headline span {
+      color: #EF4444;
+      display: block;
+    }
+    .launch-sub-pillars {
+      margin-top: 12px;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(12px, 2.2vw, 15px);
+      font-weight: 500;
+      color: #F1F5F9;
+      letter-spacing: 0.4px;
+    }
+    .launch-enter-btn {
+      margin-top: 30px;
+      background: linear-gradient(180deg, #D93829 0%, #9E1F16 100%);
+      color: #FFFFFF;
+      font-family: 'Inter', 'Noto Sans Malayalam', sans-serif;
+      font-size: 16.5px;
+      font-weight: 800;
+      padding: 13px 16px 13px 30px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 0 28px rgba(217, 56, 41, 0.72), 0 10px 25px rgba(0,0,0,0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: pulseGlow 2.4s infinite;
+    }
+    .launch-enter-btn:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 38px rgba(239, 68, 68, 0.92), 0 12px 30px rgba(0,0,0,0.55);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 24px rgba(217, 56, 41, 0.65), 0 10px 25px rgba(0,0,0,0.45); }
+      50% { box-shadow: 0 0 38px rgba(239, 68, 68, 0.95), 0 10px 25px rgba(0,0,0,0.45); }
+    }
+    .launch-arrow-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #B91C1C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 900;
+    }
+    .launch-click-hint {
+      margin-top: 14px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: #E2E8F0;
+    }
+    .launch-footer-pillars {
+      z-index: 2;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(10px, 2vw, 12.5px);
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #E2E8F0;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      padding-top: 14px;
+      width: 100%;
+      max-width: 720px;
+    }
+
+    /* Main Site Entrance Animation */
+    .site-wrapper {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.8s ease 0.25s, transform 0.8s ease 0.25s;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .site-wrapper.revealed {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* ================= TOP HEADER ================= */
@@ -306,7 +244,13 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      min-width: 0;
+    }
     .brand-icon {
       width: 34px;
       height: 34px;
@@ -361,7 +305,14 @@
       gap: 8px;
       width: 200px;
     }
-    .search-box input { background: transparent; border: none; outline: none; color: #FFFFFF; font-size: 13px; width: 100%; }
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #FFFFFF;
+      font-size: 13px;
+      width: 100%;
+    }
     .search-box input::placeholder { color: #8F98A3; }
 
     .btn-login {
@@ -417,7 +368,11 @@
     .bnav-item .ico { font-size: 18px; line-height: 1; }
     .bnav-item.active { color: var(--accent-crimson); background: #FDECEB; }
 
-    .mobile-search-bar { display: none; background: #1C2127; padding: 8px 16px 12px; }
+    .mobile-search-bar {
+      display: none;
+      background: #1C2127;
+      padding: 8px 16px 12px;
+    }
     .mobile-search-inner {
       background: #282F38;
       border-radius: 10px;
@@ -426,7 +381,14 @@
       align-items: center;
       gap: 8px;
     }
-    .mobile-search-inner input { background: transparent; border: none; outline: none; color: #FFFFFF; font-size: 14px; width: 100%; }
+    .mobile-search-inner input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #FFFFFF;
+      font-size: 14px;
+      width: 100%;
+    }
 
     /* ================= HERO BANNER ================= */
     .hero {
@@ -447,7 +409,12 @@
       gap: 20px;
     }
     .hero-content { max-width: 620px; }
-    .hero-title { font-size: clamp(27px, 5vw, 48px); font-weight: 800; line-height: 1.22; letter-spacing: -0.4px; }
+    .hero-title {
+      font-size: clamp(27px, 5vw, 48px);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: -0.4px;
+    }
     .hero-title span { color: var(--accent-crimson); display: block; }
     .hero-desc { margin-top: 12px; font-size: 14.5px; color: #E2E6EC; line-height: 1.65; }
     .hero-cta {
@@ -649,7 +616,11 @@
       padding: 22px;
       box-shadow: var(--shadow-sm);
     }
-    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
     .form-group { margin-bottom: 15px; }
     .form-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text-ink); }
     .form-control {
@@ -735,7 +706,6 @@
     footer { background: var(--nav-dark); color: #9AA3AE; font-size: 12.5px; margin-top: auto; padding: 24px 16px; }
     .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
 
-    /* ================= RESPONSIVE BREAKPOINTS ================= */
     @media (max-width: 1024px) {
       .home-grid { grid-template-columns: 1fr; }
       .stories-grid-3 { grid-template-columns: repeat(2, 1fr); }
@@ -756,193 +726,140 @@
       .dec10-badge { transform: none; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; }
       .dec10-badge .date { margin-top: 0; font-size: 15px; }
       .card-panel { padding: 18px 15px; }
-      .category-pills { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+      .category-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
       .cat-pill { flex-shrink: 0; }
       footer { padding-bottom: 84px; }
-      .ribbon-top-left, .ribbon-bottom-right { width: 200px; height: 110px; }
-      .intro-line { width: 26px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= WELCOME ANIMATED LAUNCH INTRO ================= -->
-  <div id="launchIntro">
-    <!-- Top Left Crimson Silk Ribbon -->
-    <svg class="ribbon-top-left" viewBox="0 0 400 200" fill="none">
-      <path d="M-20 -10 C 80 120, 220 20, 380 0 C 260 65, 140 160, -20 95 Z" fill="url(#ribGrad1)"/>
-      <defs>
-        <linearGradient id="ribGrad1" x1="0" y1="0" x2="380" y2="100" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#8B120E"/>
-          <stop offset="50%" stop-color="#D92B22"/>
-          <stop offset="100%" stop-color="#FF5A4E" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-    </svg>
+  <!-- CINEMATIC LAUNCH WELCOME SCREEN -->
+  <div id="launchScreen" class="launch-screen">
+    <div class="launch-ribbon-top"></div>
+    <div class="launch-ribbon-bottom"></div>
 
-    <!-- Bottom Right Crimson Silk Ribbon -->
-    <svg class="ribbon-bottom-right" viewBox="0 0 400 200" fill="none">
-      <path d="M420 210 C 310 70, 170 160, 20 195 C 140 120, 270 30, 420 110 Z" fill="url(#ribGrad2)"/>
-      <defs>
-        <linearGradient id="ribGrad2" x1="420" y1="210" x2="20" y2="100" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stop-color="#8B120E"/>
-          <stop offset="55%" stop-color="#D92B22"/>
-          <stop offset="100%" stop-color="#FF5A4E" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-    </svg>
+    <div class="launch-center">
+      <svg class="launch-dove" viewBox="0 0 24 24" fill="#FFFFFF">
+        <path d="M21 5.5c-1.1.5-2.3.8-3.5 1 1.3-.8 2.2-2 2.7-3.4-1.2.7-2.5 1.2-3.9 1.5-1.1-1.2-2.7-1.9-4.5-1.9-3.4 0-6.1 2.7-6.1 6.1 0 .5.1.9.2 1.4-5.1-.3-9.6-2.7-12.6-6.4-.5.9-.8 2-.8 3.1 0 2.1 1.1 4 2.7 5.1-1 0-1.9-.3-2.8-.8v.1c0 3 2.1 5.4 4.9 6-.5.1-1.1.2-1.6.2-.4 0-.8 0-1.2-.1.8 2.4 3 4.2 5.7 4.2-2.1 1.6-4.7 2.6-7.6 2.6-.5 0-1 0-1.5-.1 2.7 1.7 5.9 2.7 9.4 2.7 11.2 0 17.4-9.3 17.4-17.4v-.8c1.2-.9 2.2-1.9 3-3.1z"/>
+      </svg>
 
-    <!-- Distant Flying Birds Silhouette -->
-    <svg class="intro-birds" width="130" height="90" viewBox="0 0 130 90" fill="#18202C">
-      <path d="M20 30 Q28 20 36 28 Q44 20 52 30 Q44 25 36 32 Q28 25 20 30 Z"/>
-      <path d="M75 18 Q82 10 89 16 Q96 10 103 18 Q96 14 89 20 Q82 14 75 18 Z"/>
-      <path d="M55 55 Q62 46 69 53 Q76 46 83 55 Q76 50 69 57 Q62 50 55 55 Z"/>
-      <path d="M92 68 Q97 61 102 66 Q107 61 112 68 Q107 64 102 69 Q97 64 92 68 Z"/>
-    </svg>
+      <div class="launch-brand">THE HUMAN <span>VOICE</span></div>
+      <div class="launch-tagline">EVERY VOICE MATTERS. EVERY RIGHT COUNTS.</div>
 
-    <div style="height:10px;"></div>
+      <h1 class="launch-ml-headline">
+        നീതിയുടെയും
+        <span>അവകാശങ്ങളുടെയും ശബ്ദമാകാം...</span>
+      </h1>
 
-    <!-- Center Hero Content -->
-    <div class="intro-center">
-      <!-- White Dove & Horizon Arc -->
-      <div class="intro-dove-wrap">
-        <svg width="220" height="86" viewBox="0 0 220 86" fill="none">
-          <!-- Glowing White Arc -->
-          <path d="M18 76 Q110 42 202 76" stroke="url(#arcGrad)" stroke-width="2.5" stroke-linecap="round"/>
-          <defs>
-            <linearGradient id="arcGrad" x1="18" y1="76" x2="202" y2="76" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95"/>
-              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-        </svg>
-        <svg class="intro-dove" style="position:absolute; top:2px;" width="86" height="68" viewBox="0 0 64 52" fill="#FFFFFF">
-          <path d="M56 14c-3.5 1.5-7 2.2-10.5 2.5 3.8-2.4 6.5-6 7.8-10.2-3.5 2.1-7.4 3.6-11.6 4.4C38.4 7.2 33.6 5 28.2 5c-10.1 0-18.3 8.2-18.3 18.3 0 1.4.2 2.8.5 4.1C15.5 26 24.5 21 31 14c-1.5 6.5-6.5 11.5-13 13.5 5.2 1.2 11.5.5 16.5-2.5-3.2 5.5-9 9.2-15.8 9.8 5.8 3.6 12.6 5.7 20 5.7 21.5 0 33.3-17.8 33.3-33.3 0-.5 0-1-.1-1.5 2.3-1.6 4.3-3.7 5.9-6.1z"/>
-        </svg>
-      </div>
-
-      <!-- Brand Title -->
-      <div class="intro-brand">THE HUMAN <span class="red">VOICE</span></div>
-
-      <!-- Tagline -->
-      <div class="intro-tagline-row">
-        <span class="intro-line"></span>
-        <span class="intro-tagline">EVERY VOICE MATTERS. EVERY RIGHT COUNTS.</span>
-        <span class="intro-line"></span>
-      </div>
-
-      <!-- Malayalam Launch Headline -->
-      <h2 class="intro-ml-heading">
-        നീതിയുടേയും അവകാശങ്ങളുടെ <span>ശബ്ദമാകാം...</span>
-      </h2>
-
-      <!-- English Sub-pillars -->
-      <p class="intro-sub-pillars">
+      <div class="launch-sub-pillars">
         Stand for Human Rights &nbsp;•&nbsp; Embrace Justice &nbsp;•&nbsp; Build a Fairer World
-      </p>
+      </div>
 
-      <!-- Enter Button -->
-      <button class="enter-btn" onclick="enterPlatform()">
+      <button class="launch-enter-btn" onclick="enterPlatform()">
         <span>Enter the Platform</span>
-        <span class="enter-btn-circle">→</span>
+        <span class="launch-arrow-circle">→</span>
       </button>
 
-      <div class="click-hint">CLICK TO ENTER</div>
-      <div class="mouse-cue" onclick="enterPlatform()" style="cursor:pointer;">↓</div>
+      <div class="launch-click-hint">CLICK TO ENTER</div>
     </div>
 
-    <!-- Bottom Strip -->
-    <div class="intro-footer-strip">
+    <div class="launch-footer-pillars">
       HUMAN RIGHTS &nbsp;&nbsp;•&nbsp;&nbsp; JUSTICE &nbsp;&nbsp;•&nbsp;&nbsp; EQUALITY &nbsp;&nbsp;•&nbsp;&nbsp; DIGNITY
     </div>
   </div>
 
-  <!-- TOP BAR -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand" onclick="navigate('home')">
-        <div class="brand-icon">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF">
-            <path d="M21 5.5c-1.1.5-2.3.8-3.5 1 1.3-.8 2.2-2 2.7-3.4-1.2.7-2.5 1.2-3.9 1.5-1.1-1.2-2.7-1.9-4.5-1.9-3.4 0-6.1 2.7-6.1 6.1 0 .5.1.9.2 1.4-5.1-.3-9.6-2.7-12.6-6.4-.5.9-.8 2-.8 3.1 0 2.1 1.1 4 2.7 5.1-1 0-1.9-.3-2.8-.8v.1c0 3 2.1 5.4 4.9 6-.5.1-1.1.2-1.6.2-.4 0-.8 0-1.2-.1.8 2.4 3 4.2 5.7 4.2-2.1 1.6-4.7 2.6-7.6 2.6-.5 0-1 0-1.5-.1 2.7 1.7 5.9 2.7 9.4 2.7 11.2 0 17.4-9.3 17.4-17.4v-.8c1.2-.9 2.2-1.9 3-3.1z"/>
-          </svg>
+  <!-- MAIN WEBSITE WRAPPER -->
+  <div id="siteWrapper" class="site-wrapper">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" onclick="navigate('home')">
+          <div class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M21 5.5c-1.1.5-2.3.8-3.5 1 1.3-.8 2.2-2 2.7-3.4-1.2.7-2.5 1.2-3.9 1.5-1.1-1.2-2.7-1.9-4.5-1.9-3.4 0-6.1 2.7-6.1 6.1 0 .5.1.9.2 1.4-5.1-.3-9.6-2.7-12.6-6.4-.5.9-.8 2-.8 3.1 0 2.1 1.1 4 2.7 5.1-1 0-1.9-.3-2.8-.8v.1c0 3 2.1 5.4 4.9 6-.5.1-1.1.2-1.6.2-.4 0-.8 0-1.2-.1.8 2.4 3 4.2 5.7 4.2-2.1 1.6-4.7 2.6-7.6 2.6-.5 0-1 0-1.5-.1 2.7 1.7 5.9 2.7 9.4 2.7 11.2 0 17.4-9.3 17.4-17.4v-.8c1.2-.9 2.2-1.9 3-3.1z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">THE HUMAN VOICE</div>
+            <div class="brand-sub">EVERY VOICE MATTERS. EVERY RIGHT COUNTS.</div>
+          </div>
         </div>
-        <div>
-          <div class="brand-title">THE HUMAN VOICE</div>
-          <div class="brand-sub">EVERY VOICE MATTERS. EVERY RIGHT COUNTS.</div>
+
+        <nav class="nav-links">
+          <button class="nav-btn active" id="nav-home" onclick="navigate('home')">🏠 ഹോം</button>
+          <button class="nav-btn" id="nav-write" onclick="navigate('write')">✍️ എഴുതുക</button>
+          <button class="nav-btn" id="nav-explore" onclick="navigate('explore')">📖 വായിക്കുക</button>
+          <button class="nav-btn" id="nav-authors" onclick="navigate('authors')">👥 എഴുത്തുകാർ</button>
+          <button class="nav-btn" id="nav-about" onclick="navigate('about')">ℹ️ ഞങ്ങളെക്കുറിച്ച്</button>
+        </nav>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="globalSearch" onkeyup="handleSearch(event)" placeholder="ലേഖനങ്ങൾ തിരയുക..." />
+          </div>
+          <div id="headerAuthArea" style="display:flex; gap:6px; align-items:center;"></div>
         </div>
       </div>
 
-      <!-- Desktop Navigation -->
-      <nav class="nav-links">
-        <button class="nav-btn active" id="nav-home" onclick="navigate('home')">🏠 ഹോം</button>
-        <button class="nav-btn" id="nav-write" onclick="navigate('write')">✍️ എഴുതുക</button>
-        <button class="nav-btn" id="nav-explore" onclick="navigate('explore')">📖 വായിക്കുക</button>
-        <button class="nav-btn" id="nav-authors" onclick="navigate('authors')">👥 എഴുത്തുകാർ</button>
-        <button class="nav-btn" id="nav-about" onclick="navigate('about')">ℹ️ ഞങ്ങളെക്കുറിച്ച്</button>
-      </nav>
-
-      <div class="topbar-right">
-        <div class="search-box">
+      <div class="mobile-search-bar">
+        <div class="mobile-search-inner">
           <span>🔍</span>
-          <input type="text" id="globalSearch" onkeyup="handleSearch(event)" placeholder="ലേഖനങ്ങൾ തിരയുക..." />
+          <input type="text" onkeyup="handleSearch(event)" placeholder="ലേഖനങ്ങളോ എഴുത്തുകാരെയോ തിരയുക..." />
         </div>
-        <div id="headerAuthArea" style="display:flex; gap:6px; align-items:center;"></div>
       </div>
-    </div>
+    </header>
 
-    <!-- Mobile Search Strip -->
-    <div class="mobile-search-bar">
-      <div class="mobile-search-inner">
-        <span>🔍</span>
-        <input type="text" onkeyup="handleSearch(event)" placeholder="ലേഖനങ്ങളോ എഴുത്തുകാരെയോ തിരയുക..." />
+    <!-- MOBILE BOTTOM APP NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="bnav-item active" id="bnav-home" onclick="navigate('home')">
+        <span class="ico">🏠</span>
+        <span>ഹോം</span>
+      </button>
+      <button class="bnav-item" id="bnav-explore" onclick="navigate('explore')">
+        <span class="ico">📖</span>
+        <span>വായിക്കുക</span>
+      </button>
+      <button class="bnav-item" id="bnav-write" onclick="navigate('write')">
+        <span class="ico">✍️</span>
+        <span>എഴുതുക</span>
+      </button>
+      <button class="bnav-item" id="bnav-authors" onclick="navigate('authors')">
+        <span class="ico">👥</span>
+        <span>എഴുത്തുകാർ</span>
+      </button>
+      <button class="bnav-item" id="bnav-about" onclick="navigate('about')">
+        <span class="ico">ℹ️</span>
+        <span>വിവരങ്ങൾ</span>
+      </button>
+    </nav>
+
+    <!-- MAIN APP CONTENT -->
+    <main id="appRoot">
+      <div class="container" style="text-align:center; padding:60px 20px; color:var(--text-muted);">
+        ഡാറ്റാബേസുമായി ബന്ധിപ്പിക്കുന്നു... ദയവായി കാത്തിരിക്കുക.
       </div>
-    </div>
-  </header>
+    </main>
 
-  <!-- MOBILE BOTTOM APP NAVIGATION -->
-  <nav class="bottom-nav">
-    <button class="bnav-item active" id="bnav-home" onclick="navigate('home')">
-      <span class="ico">🏠</span>
-      <span>ഹോം</span>
-    </button>
-    <button class="bnav-item" id="bnav-explore" onclick="navigate('explore')">
-      <span class="ico">📖</span>
-      <span>വായിക്കുക</span>
-    </button>
-    <button class="bnav-item" id="bnav-write" onclick="navigate('write')">
-      <span class="ico">✍️</span>
-      <span>എഴുതുക</span>
-    </button>
-    <button class="bnav-item" id="bnav-authors" onclick="navigate('authors')">
-      <span class="ico">👥</span>
-      <span>എഴുത്തുകാർ</span>
-    </button>
-    <button class="bnav-item" id="bnav-about" onclick="navigate('about')">
-      <span class="ico">ℹ️</span>
-      <span>വിവരങ്ങൾ</span>
-    </button>
-  </nav>
-
-  <!-- MAIN APP CONTENT -->
-  <main id="appRoot">
-    <div class="container" style="text-align:center; padding:60px 20px; color:var(--text-muted);">
-      ഡാറ്റാബേസുമായി ബന്ധിപ്പിക്കുന്നു... ദയവായി കാത്തിരിക്കുക.
-    </div>
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-inner">
-      <div><strong style="color:#fff;">THE HUMAN VOICE</strong> — ഓരോ ശബ്ദത്തിനും ഒരിടം നൽകാം.</div>
-      <div style="display:flex; gap:16px;">
-        <button style="color:#ccc;" onclick="navigate('home')">ഹോം</button>
-        <button style="color:#ccc;" onclick="navigate('explore')">വായിക്കുക</button>
-        <button style="color:#ccc;" onclick="navigate('write')">എഴുതുക</button>
-        <button style="color:#ccc;" onclick="navigate('about')">ഞങ്ങളെക്കുറിച്ച്</button>
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div><strong style="color:#fff;">THE HUMAN VOICE</strong> — ഓരോ ശബ്ദത്തിനും ഒരിടം നൽകാം.</div>
+        <div style="display:flex; gap:16px;">
+          <button style="color:#ccc;" onclick="navigate('home')">ഹോം</button>
+          <button style="color:#ccc;" onclick="navigate('explore')">വായിക്കുക</button>
+          <button style="color:#ccc;" onclick="navigate('write')">എഴുതുക</button>
+          <button style="color:#ccc;" onclick="navigate('about')">ഞങ്ങളെക്കുറിച്ച്</button>
+        </div>
       </div>
-    </div>
-  </footer>
+    </footer>
+  </div>
 
   <!-- LOGIN / SIGNUP MODAL -->
   <div id="authModal" class="modal-backdrop">
@@ -978,7 +895,7 @@
           <input class="form-control" id="regEmail" type="email" required placeholder="you@example.com" />
         </div>
         <div class="form-group">
-          <label class="form-label">പാസ്‌വേഡ് (Minimum 6 characters)</label>
+          <label class="form-label">പാസ്‌വേഡ് (കുറഞ്ഞത് 6 അക്ഷരങ്ങൾ)</label>
           <input class="form-control" id="regPass" type="password" minlength="6" required placeholder="••••••••" />
         </div>
         <div class="form-group">
@@ -995,6 +912,19 @@
   </div>
 
   <div id="toast" class="toast"></div>
+
+  <!-- LAUNCH ANIMATION SCRIPT -->
+  <script>
+    function enterPlatform() {
+      const screen = document.getElementById('launchScreen');
+      const wrapper = document.getElementById('siteWrapper');
+      screen.classList.add('opening');
+      wrapper.classList.add('revealed');
+      setTimeout(() => {
+        screen.style.display = 'none';
+      }, 1000);
+    }
+  </script>
 
   <!-- FIREBASE LIVE SDK (MODULE) -->
   <script type="module">
@@ -1033,15 +963,6 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
-
-    // Launch Curtain Enter Action
-    window.enterPlatform = function() {
-      const intro = document.getElementById('launchIntro');
-      if (intro) {
-        intro.classList.add('curtain-open');
-        setTimeout(() => { intro.style.display = 'none'; }, 1200);
-      }
-    };
 
     const INITIAL_CATEGORIES = [
       { id: 'human-rights', name: 'മനുഷ്യാവകാശങ്ങൾ', icon: '🌐' },
@@ -1318,7 +1239,7 @@
                 അനുഭവങ്ങൾ പങ്കുവെക്കുക. ചിന്തകൾക്ക് ഇടം നൽകുക.
               </p>
               <button class="hero-cta" onclick="navigate('write')">
-                <span>✍️ + നിങ്ങളുടെ കഥ എഴുതുക</span>
+                <span>✍️ നിങ്ങളുടെ കഥ എഴുതുക</span>
                 <span>→</span>
               </button>
             </div>
@@ -1345,7 +1266,7 @@
                 <div class="empty-launch-card">
                   <div style="font-size:34px;">🕊️</div>
                   <h3>ആദ്യത്തെ ശബ്ദമാകൂ — ഉദ്ഘാടന ലേഖനം എഴുതുക</h3>
-                  <p>THE HUMAN VOICE പ്ലാറ്റ്‌ഫോം ഔദ്യോഗികമായി ലോഞ്ച് ചെയ്തിരിക്കുന്നു. മനുഷ്യാവകാശങ്ങൾ, സാമൂഹിക നീതി, വ്യക്തിഗത അനുഭവങ്ങൾ എന്നിവയെക്കുറിച്ച് നിങ്ങളുടെ ആദ്യ ലേഖനം എഴുതൂ.</p>
+                  <p>THE HUMAN VOICE പ്ലാറ്റ്‌ഫോം ഔദ്യോഗികമായി പ്രവർത്തനമാരംഭിച്ചിരിക്കുന്നു. മനുഷ്യാവകാശങ്ങൾ, സാമൂഹിക നീതി, വ്യക്തിഗത അനുഭവങ്ങൾ എന്നിവയെക്കുറിച്ച് നിങ്ങളുടെ ആദ്യ ലേഖനം എഴുതൂ.</p>
                   <button class="btn-primary" onclick="navigate('write')">+ നിങ്ങളുടെ കഥ എഴുതുക</button>
                 </div>
               ` : `
@@ -1649,7 +1570,7 @@
             <div style="margin-top:28px; padding-top:18px; border-top:1px solid var(--border-warm); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
               <div style="display:flex; gap:10px; flex-wrap:wrap;">
                 <button onclick="likePost('${art.id}')" class="${liked ? 'btn-primary' : 'btn-secondary'}">❤️ ഇഷ്ടപ്പെട്ടു (${(art.likes || []).length})</button>
-                <button onclick="sharePost()" class="btn-secondary">🔗 ഷെയർ</button>
+                <button onclick="sharePost()" class="btn-secondary">🔗 ഷെയർ ചെയ്യുക</button>
               </div>
               <button onclick="reportPost('${art.id}')" style="font-size:12.5px; color:var(--text-muted); text-decoration:underline;">🚩 റിപ്പോർട്ട് ചെയ്യുക</button>
             </div>
